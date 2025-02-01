@@ -1,0 +1,134 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f9f9f9;
+    margin: 0;
+}
+
+/* Navbar */
+.navbar {
+    background-color: #5cb85c;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    width: 100%;
+}
+
+.navbar-brand {
+    font-family: 'Cursive', sans-serif;
+    font-size: 1.8rem;
+    color: white;
+}
+
+.nav-link {
+    color: white !important;
+    font-weight: bold;
+    font-size: 1.2rem;
+    transition: color 0.3s;
+}
+
+.nav-link:hover {
+    color: #d4ffd4 !important;
+}
+
+.dropdown-menu {
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* Home Section */
+.home {
+    background-image: url('./images/background_home.jpg');
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    height: 70vh; /* Adjust height for a smaller section */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    overflow: hidden; /* Ensures that nothing overflows outside the section */
+}
+
+.home img {
+    position: absolute;
+    z-index: 1;
+    opacity: 0.8;
+    animation: float 4s ease-in-out infinite;
+    pointer-events: none; /* Prevents images from interfering with other elements */
+}
+
+.home img:nth-child(1) {
+    top: 10%;
+    left: 5%;
+    width: 15%;
+}
+
+.home img:nth-child(2) {
+    top: 50%;
+    right: 10%;
+    width: 18%;
+}
+
+/* Image animation */
+@keyframes float {
+    0% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+/* Swiper container */
+.swiper-container {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    background-color: rgba(0, 0, 0, 0.6); /* Semi-transparent background for text readability */
+    padding: 40px 20px; /* Increased padding for more space around the text */
+    border-radius: 10px;
+    max-width: 1000px; /* Allow container to be a little wider */
+    width: 80%; /* Limit the width to 80% of the container's width */
+    margin: 0 auto; /* Center the swiper container */
+    overflow: hidden; /* Ensures that the text does not overflow out of the swiper container */
+}
+
+.swiper-slide.text {
+    padding: 20px;
+    font-size: 1.2rem; /* Adjust text size */
+}
+
+.swiper-slide h1 {
+    font-size: 2.5rem; /* Adjust the heading size for better visibility */
+    margin-bottom: 15px;
+    color: #fff;
+}
+
+.swiper-slide p {
+    font-size: 1.4rem; /* Adjust paragraph size */
+    color: #d4ffd4;
+    line-height: 1.6;
+}
+
+/* Adjust pagination and buttons for swiper */
+.swiper-pagination {
+    position: absolute;
+    bottom: 10px;
+    left: 0;
+    right: 0;
+    text-align: center;
+}
+
+.swiper-button-next,
+.swiper-button-prev {
+    color: #fff;
+}
