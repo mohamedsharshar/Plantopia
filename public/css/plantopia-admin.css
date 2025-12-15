@@ -1,0 +1,208 @@
+/* Plantopia Admin Panel Custom Styles */
+
+:root {
+    --plantopia-primary: #2E8B57;
+    --plantopia-secondary: #228B22;
+    --plantopia-accent: #32CD32;
+    --plantopia-light: #98FB98;
+    --plantopia-dark: #006400;
+}
+
+/* Arabic Font Support */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* RTL Support for Arabic */
+[dir="rtl"] {
+    text-align: right;
+}
+
+[dir="rtl"] .navbar-nav {
+    float: right !important;
+}
+
+/* Custom Dashboard Cards */
+.plantopia-card {
+    background: linear-gradient(135deg, var(--plantopia-primary), var(--plantopia-secondary));
+    color: white;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 25px rgba(46, 139, 87, 0.3);
+    transition: transform 0.3s ease;
+}
+
+.plantopia-card:hover {
+    transform: translateY(-5px);
+}
+
+.plantopia-card h3 {
+    margin: 0;
+    font-weight: 300;
+}
+
+.plantopia-card .icon {
+    font-size: 3rem;
+    opacity: 0.8;
+    float: right;
+    margin-top: -10px;
+}
+
+/* Statistics Widgets */
+.stats-widget {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    border-top: 4px solid var(--plantopia-primary);
+}
+
+.stats-widget .number {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: var(--plantopia-primary);
+    margin: 10px 0;
+}
+
+.stats-widget .label {
+    color: #666;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Navigation Enhancements */
+.side-menu .navbar-nav > li > a {
+    padding: 15px 20px;
+    font-size: 14px;
+}
+
+.side-menu .navbar-nav > li > a i {
+    margin-right: 10px;
+    width: 20px;
+    text-align: center;
+}
+
+/* Form Enhancements */
+.form-control {
+    border-radius: 8px;
+    border: 2px solid #e0e0e0;
+    padding: 12px 15px;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus {
+    border-color: var(--plantopia-primary);
+    box-shadow: 0 0 0 0.2rem rgba(46, 139, 87, 0.25);
+}
+
+/* Button Enhancements */
+.btn {
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background: linear-gradient(45deg, var(--plantopia-primary), var(--plantopia-secondary));
+    border: none;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(46, 139, 87, 0.4);
+}
+
+/* Table Enhancements */
+.table {
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.table thead th {
+    background: var(--plantopia-primary);
+    color: white;
+    border: none;
+    font-weight: 500;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+}
+
+.table tbody tr:hover {
+    background-color: rgba(46, 139, 87, 0.05);
+}
+
+/* Alert Enhancements */
+.alert {
+    border-radius: 10px;
+    border: none;
+    padding: 15px 20px;
+}
+
+.alert-success {
+    background: linear-gradient(45deg, var(--plantopia-accent), var(--plantopia-light));
+    color: var(--plantopia-dark);
+}
+
+/* Breadcrumb Enhancements */
+.breadcrumb {
+    background: transparent;
+    padding: 0;
+    margin-bottom: 20px;
+}
+
+.breadcrumb > li + li:before {
+    content: "🌿";
+    color: var(--plantopia-primary);
+}
+
+/* Loading Animation */
+.plantopia-loader {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(46, 139, 87, 0.3);
+    border-radius: 50%;
+    border-top-color: var(--plantopia-primary);
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .plantopia-card {
+        margin-bottom: 15px;
+        padding: 15px;
+    }
+    
+    .plantopia-card .icon {
+        float: none;
+        display: block;
+        text-align: center;
+        margin: 0 0 10px 0;
+    }
+    
+    .stats-widget .number {
+        font-size: 2rem;
+    }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+    .stats-widget {
+        background: #2d3748;
+        color: white;
+    }
+    
+    .table tbody tr:hover {
+        background-color: rgba(46, 139, 87, 0.1);
+    }
+}

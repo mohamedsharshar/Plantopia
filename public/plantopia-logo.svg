@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 60" width="200" height="60">
+  <defs>
+    <linearGradient id="plantGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#2E8B57;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#228B22;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Plant Icon -->
+  <g transform="translate(10, 10)">
+    <!-- Pot -->
+    <path d="M15 35 L25 35 L23 45 L17 45 Z" fill="#8B4513"/>
+    <!-- Stem -->
+    <line x1="20" y1="35" x2="20" y2="20" stroke="#228B22" stroke-width="2"/>
+    <!-- Leaves -->
+    <ellipse cx="15" cy="25" rx="8" ry="4" fill="url(#plantGradient)" transform="rotate(-30 15 25)"/>
+    <ellipse cx="25" cy="22" rx="6" ry="3" fill="url(#plantGradient)" transform="rotate(45 25 22)"/>
+    <ellipse cx="20" cy="18" rx="5" ry="2.5" fill="url(#plantGradient)"/>
+  </g>
+  
+  <!-- Text -->
+  <text x="50" y="25" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="url(#plantGradient)">Plantopia</text>
+  <text x="50" y="40" font-family="Arial, sans-serif" font-size="10" fill="#666">Plant Management System</text>
+</svg>
