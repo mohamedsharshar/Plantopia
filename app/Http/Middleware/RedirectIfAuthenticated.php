@@ -25,8 +25,8 @@ class RedirectIfAuthenticated
                 if (Auth::user()->hasRole('admin')) {
                     return redirect()->route('admin.dashboard');
                 }
-                // إذا كان مستخدم عادي، حوله للداشبورد العادي
-                return redirect(RouteServiceProvider::HOME);
+                // إذا كان مستخدم عادي، حوله للصفحة الرئيسية
+                return redirect()->route('home');
             }
         }
 
