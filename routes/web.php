@@ -5,21 +5,39 @@ use App\Http\Controllers\ContactController;
 use App\Http\Controllers\LiveDataController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
-use TCG\Voyager\Facades\Voyager;
+
 use App\Http\Controllers\SubscriptionController;
 
 Route::get('/', function () {
+    return view('welcome');
+})->name('home');
+
+// صفحة تسجيل الدخول منفصلة
+Route::get('/login', function () {
+    // إذا كان مسجل دخول بالفعل، حوله حسب دوره
+    if (auth()->check()) {
+        if (auth()->user()->hasRole('admin')) {
+            return redirect()->route('admin.dashboard');
+        }
+        return redirect()->route('dashboard');
+    }
+    
     return view('auth.login');
-});
+})->name('login');
 
 Route::get('/privacy-policy', function () {
     return view('privacy-policy');
-});
+})->name('privacy-policy');
 Route::get('/about', function () {
     return view('about');
-});
+})->name('about');
 
 Route::get('/dashboard', function () {
+    // إذا كان المستخدم أدمن، حوله للوحة التحكم
+    if (auth()->user()->hasRole('admin')) {
+        return redirect()->route('admin.dashboard');
+    }
+    
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
@@ -33,12 +51,21 @@ Route::middleware('auth')->group(function () {
 
 require __DIR__.'/auth.php';
 
-Route::group(['prefix' => 'admin'], function () {
-    Voyager::routes();
+// Admin Routes
+Route::prefix('admin')->name('admin.')->group(function () {
+    Route::get('/login', [App\Http\Controllers\Admin\AdminController::class, 'login'])->name('login');
+    Route::post('/login', [App\Http\Controllers\Admin\AdminController::class, 'authenticate'])->name('authenticate');
+    Route::post('/logout', [App\Http\Controllers\Admin\AdminController::class, 'logout'])->name('logout');
+    
+    Route::middleware('admin')->group(function () {
+        Route::get('/', [App\Http\Controllers\Admin\AdminController::class, 'index'])->name('dashboard');
+        Route::resource('users', App\Http\Controllers\Admin\UserController::class);
+        Route::resource('roles', App\Http\Controllers\Admin\RoleController::class);
+    });
 });
 
-Route::get('/contact', [ContactController::class, 'showForm']);
-Route::post('/contact', [ContactController::class, 'sendMail']);
+Route::get('/contact', [ContactController::class, 'showForm'])->name('contact');
+Route::post('/contact', [ContactController::class, 'sendMail'])->name('contact.send');
 Route::post('/subscribe', [SubscriptionController::class, 'subscribe'])->name('subscribe');
 
     Route::get('/live-data', [LiveDataController::class, 'index']);

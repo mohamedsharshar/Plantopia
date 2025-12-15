@@ -21,6 +21,11 @@ class RedirectIfAuthenticated
 
         foreach ($guards as $guard) {
             if (Auth::guard($guard)->check()) {
+                // إذا كان المستخدم أدمن، حوله للوحة التحكم
+                if (Auth::user()->hasRole('admin')) {
+                    return redirect()->route('admin.dashboard');
+                }
+                // إذا كان مستخدم عادي، حوله للداشبورد العادي
                 return redirect(RouteServiceProvider::HOME);
             }
         }

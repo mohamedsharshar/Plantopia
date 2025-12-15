@@ -29,7 +29,13 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(RouteServiceProvider::HOME);
+        // إذا كان المستخدم أدمن، حوله للوحة التحكم
+        if (Auth::user()->hasRole('admin')) {
+            return redirect()->route('admin.dashboard');
+        }
+
+        // إذا كان مستخدم عادي، حوله للصفحة الرئيسية
+        return redirect()->route('home');
     }
 
     /**

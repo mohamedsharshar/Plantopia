@@ -291,26 +291,41 @@
                 </button>
                 <div class="collapse navbar-collapse" id="navbarNav">
                     <ul class="navbar-nav mx-auto">
-                        <li class="nav-item"><a class="nav-link" href={{ route('dashboard') }}>Home</a></li>
-                        <li class="nav-item"><a class="nav-link" href={{ url('/live-data') }}>Live Data</a></li>
-                        <li class="nav-item"><a class="nav-link" href="/about">About</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ route('home') }}">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ url('/live-data') }}">Live Data</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ route('about') }}">About</a></li>
                     </ul>
-                    <!-- Dropdown Menu for User -->
-                    <div class="dropdown ms-3">
-                        <a href="#"
-                            class="dropdown-toggle d-flex align-items-center text-white text-decoration-none"
-                            id="dropdownUser" data-bs-toggle="dropdown" aria-expanded="false">
-                            <i class="bi bi-person-circle me-2"></i>
-                            <span>{{ Auth::user()->name }}</span>
-                        </a>
-                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownUser">
-                            <li><a class="dropdown-item" href="{{ route('profile.edit') }}">Profile</a></li>
-                            <li>
-                                <hr class="dropdown-divider">
-                            </li>
-                            <li><a class="dropdown-item" href="{{ route('logout') }}">Logout</a></li>
-                        </ul>
-                    </div>
+                    <!-- User Menu -->
+                    @auth
+                        <div class="dropdown ms-3">
+                            <a href="#"
+                                class="dropdown-toggle d-flex align-items-center text-white text-decoration-none"
+                                id="dropdownUser" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-person-circle me-2"></i>
+                                <span>{{ Auth::user()->name }}</span>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownUser">
+                                @if(Auth::user()->hasRole('admin'))
+                                    <li><a class="dropdown-item" href="{{ route('admin.dashboard') }}">Admin Panel</a></li>
+                                @else
+                                    <li><a class="dropdown-item" href="{{ route('dashboard') }}">Dashboard</a></li>
+                                @endif
+                                <li><a class="dropdown-item" href="{{ route('profile.edit') }}">Profile</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li>
+                                    <form action="{{ route('logout') }}" method="POST" class="d-inline">
+                                        @csrf
+                                        <button type="submit" class="dropdown-item">Logout</button>
+                                    </form>
+                                </li>
+                            </ul>
+                        </div>
+                    @else
+                        <div class="ms-3">
+                            <a href="{{ route('login') }}" class="btn btn-outline-light me-2">Login</a>
+                            <a href="{{ route('register') }}" class="btn btn-light">Register</a>
+                        </div>
+                    @endauth
                 </div>
             </div>
         </nav>
