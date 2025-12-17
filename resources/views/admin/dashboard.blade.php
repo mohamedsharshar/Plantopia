@@ -2,7 +2,9 @@
 
 @section('title', 'لوحة التحكم - Plantopia Admin')
 @section('page-title', 'لوحة التحكم')
-@section('page-description', 'مرحباً بك {{ auth()->user()->name }} في لوحة تحكم Plantopia')
+@section('page-description')
+مرحباً بك {{ auth()->user()->name }} في لوحة تحكم Plantopia
+@endsection
 
 @section('content')
 <!-- Statistics Cards -->

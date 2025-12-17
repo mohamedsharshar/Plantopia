@@ -50,7 +50,11 @@ class RegisteredUserController extends Controller
             'name' => $request->name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
+            'email_verified_at' => now(), // تفعيل الحساب تلقائياً
         ]);
+
+        // تعيين دور user تلقائياً لكل مستخدم جديد
+        $user->assignRole('user');
 
         event(new Registered($user));
 

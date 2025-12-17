@@ -123,6 +123,28 @@
                         <div class="form-text">يمكنك اختيار أكثر من دور للمستخدم</div>
                     </div>
                     
+                    <!-- حالة التفعيل -->
+                    <div class="mb-4">
+                        <label class="form-label">
+                            <i class="fas fa-toggle-on me-2"></i>
+                            حالة الحساب
+                        </label>
+                        <div class="form-check form-switch">
+                            <input type="hidden" name="is_active" value="0">
+                            <input class="form-check-input" 
+                                   type="checkbox" 
+                                   name="is_active" 
+                                   id="is_active" 
+                                   value="1"
+                                   checked
+                                   style="width: 3em; height: 1.5em;">
+                            <label class="form-check-label ms-2" for="is_active">
+                                <span class="status-text">الحساب مفعل</span>
+                            </label>
+                        </div>
+                        <small class="text-muted">إيقاف التفعيل سيمنع المستخدم من تسجيل الدخول</small>
+                    </div>
+                    
                     <hr>
                     
                     <div class="d-flex justify-content-between">
@@ -172,4 +194,26 @@
         </div>
     </div>
 </div>
+@endsection
+
+
+@section('styles')
+<style>
+    .form-switch .form-check-input {
+        cursor: pointer;
+    }
+    .form-switch .form-check-input:checked {
+        background-color: #2E8B57;
+        border-color: #2E8B57;
+    }
+</style>
+@endsection
+
+@section('scripts')
+<script>
+    document.getElementById('is_active').addEventListener('change', function() {
+        const statusText = this.parentElement.querySelector('.status-text');
+        statusText.textContent = this.checked ? 'الحساب مفعل' : 'الحساب غير مفعل';
+    });
+</script>
 @endsection

@@ -33,13 +33,16 @@ class UserController extends Controller
             'name' => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:users',
             'password' => 'required|string|min:8|confirmed',
-            'roles' => 'array'
+            'roles' => 'array',
+            'is_active' => 'nullable|boolean'
         ]);
 
         $user = User::create([
             'name' => $request->name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
+            'email_verified_at' => now(), // Auto verify email for admin created users
+            'is_active' => $request->has('is_active') ? $request->is_active : 1, // Default to active
         ]);
 
         if ($request->roles) {
@@ -66,15 +69,23 @@ class UserController extends Controller
             'name' => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:users,email,' . $user->id,
             'password' => 'nullable|string|min:8|confirmed',
-            'roles' => 'array'
+            'roles' => 'array',
+            'is_active' => 'nullable|boolean'
         ]);
 
-        $user->update([
+        $updateData = [
             'name' => $request->name,
             'email' => $request->email,
-            'password' => $request->password ? Hash::make($request->password) : $user->password,
-        ]);
+        ];
 
+        if ($request->password) {
+            $updateData['password'] = Hash::make($request->password);
+        }
+
+        // تحديث حالة التفعيل
+        $updateData['is_active'] = $request->input('is_active', 0); // Default to 0 if not present (unchecked)
+
+        $user->update($updateData);
         $user->syncRoles($request->roles ?? []);
 
         return redirect()->route('admin.users.index')->with('success', 'تم تحديث المستخدم بنجاح');
