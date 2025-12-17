@@ -47,8 +47,6 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-('logout');
-
 require __DIR__.'/auth.php';
 
 // Admin Routes
@@ -64,17 +62,19 @@ Route::prefix('admin')->name('admin.')->group(function () {
     });
 });
 
+// Contact Routes
 Route::get('/contact', [ContactController::class, 'showForm'])->name('contact');
 Route::post('/contact', [ContactController::class, 'sendMail'])->name('contact.send');
+
+// Live Data Routes
+Route::get('/live-data', [LiveDataController::class, 'index']);
+Route::get('/api/get-live-data', function() {
+    return response()->json([
+        'temperature' => [rand(20, 30), rand(20, 30), rand(20, 30), rand(20, 30), rand(20, 30)],
+        'humidity' => [rand(30, 50), rand(30, 50), rand(30, 50), rand(30, 50), rand(30, 50)]
+    ]);
+});
+
+// Other Routes
 Route::post('/subscribe', [SubscriptionController::class, 'subscribe'])->name('subscribe');
-
-    Route::get('/live-data', [LiveDataController::class, 'index']);
-    Route::get('/api/get-live-data', function() {
-        return response()->json([
-            'temperature' => [rand(20, 30), rand(20, 30), rand(20, 30), rand(20, 30), rand(20, 30)], // بيانات عشوائية للحرارة
-            'humidity' => [rand(30, 50), rand(30, 50), rand(30, 50), rand(30, 50), rand(30, 50)]    // بيانات عشوائية للرطوبة
-        ]);
-    });
-
-
 Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
