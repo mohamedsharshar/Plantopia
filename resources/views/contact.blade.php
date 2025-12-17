@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>اتصل بنا - Plantopia</title>
-    
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+
     <!-- Bootstrap RTL CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
     <!-- Font Awesome -->
@@ -12,7 +14,7 @@
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="icon" href="./images/leaf.png">
-    
+
     <style>
         :root {
             --plantopia-primary: #2E8B57;
@@ -54,7 +56,7 @@
         }
 
         .nav-link {
-            color: rgba(255,255,255,0.9) !important;
+            color: rgba(255, 255, 255, 0.9) !important;
             font-weight: 500;
             font-size: 1.1rem;
             margin: 0 10px;
@@ -63,11 +65,13 @@
             transition: all 0.3s ease;
         }
 
-        .nav-link:hover, .nav-link.active {
-            background: rgba(255,255,255,0.2);
+        .nav-link:hover,
+        .nav-link.active {
+            background: rgba(255, 255, 255, 0.2);
             color: white !important;
             transform: translateY(-2px);
         }
+
         .dropdown-menu {
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
             border: none;
@@ -103,7 +107,7 @@
             font-size: 4rem;
             font-weight: 700;
             margin-bottom: 1rem;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
         }
 
         .hero-subtitle {
@@ -122,7 +126,7 @@
             background: white;
             border-radius: 25px;
             padding: 3rem;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
             border-top: 5px solid var(--plantopia-primary);
             transition: all 0.3s ease;
             height: 100%;
@@ -157,7 +161,7 @@
             background: white;
             border-radius: 25px;
             padding: 3rem;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
             border-top: 5px solid var(--plantopia-primary);
         }
 
@@ -207,7 +211,7 @@
             left: -100%;
             width: 100%;
             height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
             transition: left 0.5s;
         }
 
@@ -250,7 +254,7 @@
             background: white;
             border-radius: 25px;
             padding: 2rem;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
             border-top: 5px solid var(--plantopia-primary);
         }
 
@@ -276,7 +280,7 @@
             margin-bottom: 1rem;
             border-radius: 15px !important;
             overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
         }
 
         .accordion-header button {
@@ -285,10 +289,27 @@
             font-weight: 600;
             border: none;
             padding: 20px 25px;
+            box-shadow: none !important;
+            /* Remove blue glow */
         }
 
         .accordion-header button:not(.collapsed) {
-            background: var(--plantopia-secondary);
+            background: white;
+            color: var(--plantopia-primary) !important;
+            border-bottom: 2px solid var(--plantopia-primary);
+        }
+
+        /* Fix arrow color */
+        .accordion-button::after {
+            filter: brightness(0) invert(1);
+            /* White arrow */
+            transition: all 0.3s ease;
+        }
+
+        .accordion-button:not(.collapsed)::after {
+            filter: none;
+            /* Default (dark/green) arrow for white background */
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%232E8B57'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
         }
 
         .accordion-body {
@@ -312,7 +333,7 @@
         }
 
         .footer a {
-            color: rgba(255,255,255,0.8);
+            color: rgba(255, 255, 255, 0.8);
             text-decoration: none;
             transition: all 0.3s ease;
         }
@@ -325,7 +346,7 @@
             display: inline-block;
             width: 45px;
             height: 45px;
-            background: rgba(255,255,255,0.1);
+            background: rgba(255, 255, 255, 0.1);
             border-radius: 50%;
             text-align: center;
             line-height: 45px;
@@ -357,16 +378,17 @@
             .hero-title {
                 font-size: 2.5rem;
             }
-            
+
             .hero-subtitle {
                 font-size: 1.1rem;
             }
-            
-            .contact-card, .form-container {
+
+            .contact-card,
+            .form-container {
                 padding: 2rem;
                 margin-bottom: 2rem;
             }
-            
+
             .map-placeholder {
                 height: 300px;
                 font-size: 1.2rem;
@@ -374,16 +396,17 @@
         }
     </style>
 </head>
+
 <body>
     <!-- Navigation -->
     <nav class="navbar navbar-expand-lg navbar-dark navbar-custom">
         <div class="container">
             <a class="navbar-brand" href="{{ route('home') }}">Plantopia</a>
-            
+
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
-            
+
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav me-auto">
                     <li class="nav-item">
@@ -399,27 +422,30 @@
                         <a class="nav-link active" href="{{ route('contact') }}">اتصل بنا</a>
                     </li>
                 </ul>
-                
+
                 <ul class="navbar-nav">
                     @auth
                         <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
+                                data-bs-toggle="dropdown">
                                 <i class="fas fa-user-circle me-2"></i>
                                 {{ Auth::user()->name }}
                             </a>
                             <ul class="dropdown-menu">
                                 @if(Auth::user()->hasRole('admin'))
                                     <li><a class="dropdown-item" href="{{ route('admin.dashboard') }}">
-                                        <i class="fas fa-tachometer-alt me-2"></i>لوحة التحكم
-                                    </a></li>
+                                            <i class="fas fa-tachometer-alt me-2"></i>لوحة التحكم
+                                        </a></li>
                                 @endif
                                 <li><a class="dropdown-item" href="{{ route('dashboard') }}">
-                                    <i class="fas fa-leaf me-2"></i>حديقتي
-                                </a></li>
+                                        <i class="fas fa-leaf me-2"></i>حديقتي
+                                    </a></li>
                                 <li><a class="dropdown-item" href="{{ route('profile.edit') }}">
-                                    <i class="fas fa-user me-2"></i>الملف الشخصي
-                                </a></li>
-                                <li><hr class="dropdown-divider"></li>
+                                        <i class="fas fa-user me-2"></i>الملف الشخصي
+                                    </a></li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
                                 <li>
                                     <form action="{{ route('logout') }}" method="POST" class="d-inline">
                                         @csrf
@@ -470,13 +496,13 @@
                         </div>
                         <h3 class="contact-title">موقعنا</h3>
                         <div class="contact-info">
-                            القاهرة، مصر<br>
-                            شارع النيل، المعادي<br>
-                            المبنى رقم 123
+                            المنوفية، مصر<br>
+                            شبين الكوم، شارع الاستاد<br>
+                            عمارة رقم 3
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="col-lg-4 col-md-6 mb-4">
                     <div class="contact-card text-center fade-in">
                         <div class="contact-icon">
@@ -494,7 +520,7 @@
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="col-lg-4 col-md-6 mb-4">
                     <div class="contact-card text-center fade-in">
                         <div class="contact-icon">
@@ -528,21 +554,8 @@
                             </p>
                         </div>
 
-                        <!-- Display Success Message -->
-                        @if(session('success'))
-                            <div class="alert alert-success">
-                                <i class="fas fa-check-circle me-2"></i>
-                                {{ session('success') }}
-                            </div>
-                        @endif
-
-                        <!-- Display Error Message -->
-                        @if(session('error'))
-                            <div class="alert alert-danger">
-                                <i class="fas fa-exclamation-circle me-2"></i>
-                                {{ session('error') }}
-                            </div>
-                        @endif
+                        <!-- AJAX Response Container -->
+                        <div id="form-messages" class="mb-4"></div>
 
                         <!-- Display Validation Errors -->
                         @if ($errors->any())
@@ -556,51 +569,39 @@
                             </div>
                         @endif
 
-                        <form method="POST" action="{{ route('contact.send') }}">
+                        <form id="contactForm" method="POST" action="{{ route('contact.send') }}">
                             @csrf
-                            
+
                             <div class="row">
                                 <div class="col-md-6 mb-3">
                                     <label for="name" class="form-label">
                                         <i class="fas fa-user me-2"></i>
                                         الاسم الكامل
                                     </label>
-                                    <input type="text" 
-                                           name="name" 
-                                           id="name"
-                                           class="form-control @error('name') is-invalid @enderror" 
-                                           value="{{ old('name') }}" 
-                                           placeholder="أدخل اسمك الكامل"
-                                           required>
-                                    @error('name')
-                                        <div class="invalid-feedback">{{ $message }}</div>
-                                    @enderror
+                                    <input type="text" name="name" id="name"
+                                        class="form-control"
+                                        value="{{ old('name') }}" placeholder="أدخل اسمك الكامل">
+                                    <div class="invalid-feedback" id="error-name"></div>
                                 </div>
-                                
+
                                 <div class="col-md-6 mb-3">
                                     <label for="email" class="form-label">
                                         <i class="fas fa-envelope me-2"></i>
                                         البريد الإلكتروني
                                     </label>
-                                    <input type="email" 
-                                           name="email" 
-                                           id="email"
-                                           class="form-control @error('email') is-invalid @enderror" 
-                                           value="{{ old('email') }}" 
-                                           placeholder="أدخل بريدك الإلكتروني"
-                                           required>
-                                    @error('email')
-                                        <div class="invalid-feedback">{{ $message }}</div>
-                                    @enderror
+                                    <input type="email" name="email" id="email"
+                                        class="form-control"
+                                        value="{{ old('email') }}" placeholder="أدخل بريدك الإلكتروني">
+                                    <div class="invalid-feedback" id="error-email"></div>
                                 </div>
                             </div>
-                            
+
                             <div class="mb-3">
                                 <label for="subject" class="form-label">
                                     <i class="fas fa-tag me-2"></i>
                                     الموضوع
                                 </label>
-                                <select name="subject" id="subject" class="form-control" required>
+                                <select name="subject" id="subject" class="form-control">
                                     <option value="">اختر الموضوع</option>
                                     <option value="استفسار عام" {{ old('subject') == 'استفسار عام' ? 'selected' : '' }}>استفسار عام</option>
                                     <option value="دعم تقني" {{ old('subject') == 'دعم تقني' ? 'selected' : '' }}>دعم تقني</option>
@@ -608,6 +609,7 @@
                                     <option value="شكوى" {{ old('subject') == 'شكوى' ? 'selected' : '' }}>شكوى</option>
                                     <option value="شراكة" {{ old('subject') == 'شراكة' ? 'selected' : '' }}>شراكة</option>
                                 </select>
+                                <div class="invalid-feedback" id="error-subject"></div>
                             </div>
 
                             <div class="mb-4">
@@ -615,21 +617,16 @@
                                     <i class="fas fa-comment me-2"></i>
                                     الرسالة
                                 </label>
-                                <textarea name="message" 
-                                          id="message" 
-                                          rows="6"
-                                          class="form-control @error('message') is-invalid @enderror" 
-                                          placeholder="اكتب رسالتك هنا..."
-                                          required>{{ old('message') }}</textarea>
-                                @error('message')
-                                    <div class="invalid-feedback">{{ $message }}</div>
-                                @enderror
+                                <textarea name="message" id="message" rows="6"
+                                    class="form-control"
+                                    placeholder="اكتب رسالتك هنا...">{{ old('message') }}</textarea>
+                                <div class="invalid-feedback" id="error-message"></div>
                             </div>
 
                             <div class="text-center">
-                                <button type="submit" class="btn btn-primary">
-                                    <i class="fas fa-paper-plane me-2"></i>
-                                    إرسال الرسالة
+                                <button type="submit" id="submitBtn" class="btn btn-primary">
+                                    <span class="spinner-border spinner-border-sm d-none" role="status"></span>
+                                    <span class="btn-text"><i class="fas fa-paper-plane me-2"></i>إرسال الرسالة</span>
                                 </button>
                             </div>
                         </form>
@@ -642,17 +639,16 @@
     <section class="map-section">
         <div class="container">
             <div class="text-center mb-5">
-                <h2 style="color: var(--plantopia-primary); font-size: 2.5rem; font-weight: 700;">موقعنا على الخريطة</h2>
+                <h2 style="color: var(--plantopia-primary); font-size: 2.5rem; font-weight: 700;">موقعنا على الخريطة
+                </h2>
                 <p style="color: #666; font-size: 1.2rem;">تفضل بزيارتنا في مقرنا الرئيسي</p>
             </div>
-            
+
             <div class="map-container fade-in">
-                <div class="map-placeholder">
-                    <div class="text-center">
-                        <i class="fas fa-map-marked-alt" style="font-size: 4rem; margin-bottom: 1rem;"></i><br>
-                        خريطة تفاعلية - القاهرة، مصر
-                    </div>
-                </div>
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d110502.60389552708!2d31.18842358514159!3d30.0596184702878!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14583fa60b21beeb%3A0x79df74f1f455d836!2zQ2Fpcm8sIENhaXJvIEdvdmVybm9yYXRl!5e0!3m2!1sen!2seg!4v1620000000000!5m2!1sen!2seg"
+                    width="100%" height="450" style="border:0; border-radius: 20px;" allowfullscreen="" loading="lazy">
+                </iframe>
             </div>
         </div>
     </section>
@@ -664,35 +660,39 @@
                 <h2 style="color: var(--plantopia-primary); font-size: 2.5rem; font-weight: 700;">الأسئلة الشائعة</h2>
                 <p style="color: #666; font-size: 1.2rem;">إجابات على أكثر الأسئلة شيوعاً</p>
             </div>
-            
+
             <div class="row justify-content-center">
                 <div class="col-lg-8">
                     <div class="accordion fade-in" id="faqAccordion">
                         <div class="accordion-item">
                             <h2 class="accordion-header" id="faq1">
-                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapse1">
                                     <i class="fas fa-seedling me-3"></i>
                                     ما هو Plantopia؟
                                 </button>
                             </h2>
                             <div id="collapse1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
                                 <div class="accordion-body">
-                                    Plantopia هو نظام متكامل لإدارة ومراقبة النباتات يساعدك في العناية بحديقتك بأفضل طريقة ممكنة. 
-                                    نوفر أدوات ذكية لمراقبة الحرارة والرطوبة ونمو النباتات مع تقارير مفصلة وتنبيهات ذكية.
+                                    Plantopia هو نظام متكامل لإدارة ومراقبة النباتات يساعدك في العناية بحديقتك بأفضل
+                                    طريقة ممكنة.
+                                    نوفر أدوات ذكية لمراقبة الحرارة والرطوبة ونمو النباتات مع تقارير مفصلة وتنبيهات
+                                    ذكية.
                                 </div>
                             </div>
                         </div>
 
                         <div class="accordion-item">
                             <h2 class="accordion-header" id="faq2">
-                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse2">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapse2">
                                     <i class="fas fa-chart-line me-3"></i>
                                     كيف تعمل البيانات المباشرة؟
                                 </button>
                             </h2>
                             <div id="collapse2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
                                 <div class="accordion-body">
-                                    نستخدم أجهزة استشعار متطورة لمراقبة الظروف البيئية للنباتات في الوقت الفعلي. 
+                                    نستخدم أجهزة استشعار متطورة لمراقبة الظروف البيئية للنباتات في الوقت الفعلي.
                                     البيانات تُحدث كل بضع ثوانٍ وتُعرض في رسوم بيانية تفاعلية سهلة الفهم.
                                 </div>
                             </div>
@@ -700,14 +700,16 @@
 
                         <div class="accordion-item">
                             <h2 class="accordion-header" id="faq3">
-                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse3">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapse3">
                                     <i class="fas fa-mobile-alt me-3"></i>
                                     هل يمكنني استخدام النظام على الهاتف؟
                                 </button>
                             </h2>
                             <div id="collapse3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
                                 <div class="accordion-body">
-                                    نعم، النظام مصمم ليعمل بشكل مثالي على جميع الأجهزة - الهواتف الذكية والأجهزة اللوحية وأجهزة الكمبيوتر. 
+                                    نعم، النظام مصمم ليعمل بشكل مثالي على جميع الأجهزة - الهواتف الذكية والأجهزة اللوحية
+                                    وأجهزة الكمبيوتر.
                                     يمكنك الوصول لحديقتك الرقمية من أي مكان وفي أي وقت.
                                 </div>
                             </div>
@@ -715,14 +717,15 @@
 
                         <div class="accordion-item">
                             <h2 class="accordion-header" id="faq4">
-                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse4">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapse4">
                                     <i class="fas fa-bell me-3"></i>
                                     ما هي التنبيهات الذكية؟
                                 </button>
                             </h2>
                             <div id="collapse4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
                                 <div class="accordion-body">
-                                    التنبيهات الذكية تخبرك عندما تحتاج نباتاتك للري أو التسميد أو تغيير الظروف البيئية. 
+                                    التنبيهات الذكية تخبرك عندما تحتاج نباتاتك للري أو التسميد أو تغيير الظروف البيئية.
                                     يمكنك تخصيص التنبيهات حسب نوع النبات ومتطلباته الخاصة.
                                 </div>
                             </div>
@@ -730,14 +733,15 @@
 
                         <div class="accordion-item">
                             <h2 class="accordion-header" id="faq5">
-                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse5">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapse5">
                                     <i class="fas fa-headset me-3"></i>
                                     كيف يمكنني الحصول على الدعم؟
                                 </button>
                             </h2>
                             <div id="collapse5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
                                 <div class="accordion-body">
-                                    يمكنك التواصل معنا عبر النموذج أعلاه، أو الاتصال بنا مباشرة، أو إرسال بريد إلكتروني. 
+                                    يمكنك التواصل معنا عبر النموذج أعلاه، أو الاتصال بنا مباشرة، أو إرسال بريد إلكتروني.
                                     فريق الدعم متاح 24/7 للإجابة على استفساراتك ومساعدتك في أي مشكلة.
                                 </div>
                             </div>
@@ -762,7 +766,7 @@
                         <a href="#"><i class="fab fa-linkedin"></i></a>
                     </div>
                 </div>
-                
+
                 <div class="col-lg-2 col-md-6 mb-4">
                     <h5>روابط سريعة</h5>
                     <ul class="list-unstyled">
@@ -772,7 +776,7 @@
                         <li class="mb-2"><a href="/live-data">البيانات المباشرة</a></li>
                     </ul>
                 </div>
-                
+
                 <div class="col-lg-3 col-md-6 mb-4">
                     <h5>الخدمات</h5>
                     <ul class="list-unstyled">
@@ -782,7 +786,7 @@
                         <li class="mb-2"><a href="#">الاستشارات</a></li>
                     </ul>
                 </div>
-                
+
                 <div class="col-lg-3 col-md-6 mb-4">
                     <h5>تواصل معنا</h5>
                     <ul class="list-unstyled">
@@ -792,9 +796,9 @@
                     </ul>
                 </div>
             </div>
-            
+
             <hr class="my-4">
-            
+
             <div class="row align-items-center">
                 <div class="col-md-6">
                     <p class="mb-0">&copy; {{ date('Y') }} Plantopia. جميع الحقوق محفوظة.</p>
@@ -809,7 +813,7 @@
 
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    
+
     <!-- Custom JS -->
     <script>
         // Fade in animation on scroll
@@ -818,7 +822,7 @@
             rootMargin: '0px 0px -50px 0px'
         };
 
-        const observer = new IntersectionObserver(function(entries) {
+        const observer = new IntersectionObserver(function (entries) {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     entry.target.style.animationDelay = '0.2s';
@@ -832,23 +836,104 @@
         });
 
         // Form validation enhancement
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', function () {
             const form = document.querySelector('form');
             const inputs = form.querySelectorAll('input, textarea, select');
-            
+
             inputs.forEach(input => {
-                input.addEventListener('blur', function() {
+                input.addEventListener('blur', function () {
                     if (this.value.trim() !== '') {
                         this.classList.add('is-valid');
                         this.classList.remove('is-invalid');
                     }
                 });
-                
-                input.addEventListener('focus', function() {
+
+                input.addEventListener('focus', function () {
                     this.classList.remove('is-invalid');
                 });
             });
         });
     </script>
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const form = this;
+            const submitBtn = document.getElementById('submitBtn');
+            const spinner = submitBtn.querySelector('.spinner-border');
+            const btnText = submitBtn.querySelector('.btn-text');
+            const messageDiv = document.getElementById('form-messages');
+
+            // Disable button and show spinner
+            submitBtn.disabled = true;
+            spinner.classList.remove('d-none');
+            // btnText.classList.add('d-none'); // Optional: hide text
+
+            // Clear previous errors
+            document.querySelectorAll('.is-invalid').forEach(el => el.classList.remove('is-invalid'));
+            document.querySelectorAll('.invalid-feedback').forEach(el => el.textContent = '');
+            messageDiv.innerHTML = '';
+
+            const formData = new FormData(form);
+
+            fetch(form.action, {
+                method: 'POST',
+                headers: {
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+                    'Accept': 'application/json'
+                },
+                body: formData
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        // Success
+                        messageDiv.innerHTML = `
+                        <div class="alert alert-success">
+                            <i class="fas fa-check-circle me-2"></i>
+                            ${data.message}
+                        </div>
+                    `;
+                        form.reset();
+                    } else if (data.errors) {
+                        // Validation Errors
+                        Object.keys(data.errors).forEach(key => {
+                            const input = document.getElementById(key);
+                            if (input) {
+                                input.classList.add('is-invalid');
+                                const errorDiv = document.getElementById(`error-${key}`);
+                                if (errorDiv) {
+                                    errorDiv.textContent = data.errors[key][0];
+                                }
+                            }
+                        });
+                    } else {
+                        // General Error
+                        messageDiv.innerHTML = `
+                        <div class="alert alert-danger">
+                            <i class="fas fa-exclamation-circle me-2"></i>
+                            ${data.message || 'حدث خطأ غير متوقع'}
+                        </div>
+                    `;
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    messageDiv.innerHTML = `
+                    <div class="alert alert-danger">
+                        <i class="fas fa-exclamation-circle me-2"></i>
+                        حدث خطأ. يرجى التحقق من اتصالك بالإنترنت.
+                    </div>
+                `;
+                })
+                .finally(() => {
+                    // Re-enable button
+                    submitBtn.disabled = false;
+                    spinner.classList.add('d-none');
+                    // btnText.classList.remove('d-none');
+                });
+        });
+    </script>
 </body>
+
 </html>
