@@ -615,12 +615,16 @@
             data: {
                 labels: labels,
                 datasets: [{
-                    label: 'Growth Rate',
+                    label: 'معدل النمو',
                     data: monthlyData,
-                    borderColor: '#059669',
-                    backgroundColor: 'rgba(5, 150, 105, 0.2)',
+                    borderColor: '#2E8B57',
+                    backgroundColor: 'rgba(46, 139, 87, 0.2)',
                     tension: 0.4,
-                    fill: true
+                    fill: true,
+                    pointBackgroundColor: '#2E8B57',
+                    pointBorderColor: '#fff',
+                    pointBorderWidth: 2,
+                    pointRadius: 5
                 }]
             },
             options: {
@@ -628,7 +632,25 @@
                 maintainAspectRatio: false,
                 plugins: {
                     legend: {
-                        display: true
+                        display: true,
+                        labels: {
+                            font: {
+                                family: 'Cairo'
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                            color: 'rgba(0,0,0,0.1)'
+                        }
+                    },
+                    x: {
+                        grid: {
+                            color: 'rgba(0,0,0,0.1)'
+                        }
                     }
                 }
             }
@@ -640,19 +662,39 @@
             data: {
                 labels: labels,
                 datasets: [{
-                    label: 'Monthly Progress',
+                    label: 'التقدم الشهري',
                     data: monthlyData,
-                    backgroundColor: '#059669',
-                    borderColor: '#047857',
-                    borderWidth: 1
+                    backgroundColor: '#2E8B57',
+                    borderColor: '#228B22',
+                    borderWidth: 2,
+                    borderRadius: 8,
+                    borderSkipped: false,
                 }]
             },
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: true,
+                        labels: {
+                            font: {
+                                family: 'Cairo'
+                            }
+                        }
+                    }
+                },
                 scales: {
                     y: {
-                        beginAtZero: true
+                        beginAtZero: true,
+                        grid: {
+                            color: 'rgba(0,0,0,0.1)'
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        }
                     }
                 }
             }
@@ -662,18 +704,43 @@
         const radarChart = new Chart(document.getElementById('radarChart'), {
             type: 'radar',
             data: {
-                labels: ['Growth', 'Health', 'Nutrients', 'Water', 'Light', 'Temperature'],
+                labels: ['النمو', 'الصحة', 'المغذيات', 'الماء', 'الضوء', 'الحرارة'],
                 datasets: [{
-                    label: 'Current Status',
+                    label: 'الحالة الحالية',
                     data: [8, 7, 6, 8, 9, 7],
-                    backgroundColor: 'rgba(5, 150, 105, 0.2)',
-                    borderColor: '#059669',
-                    pointBackgroundColor: '#047857'
+                    backgroundColor: 'rgba(46, 139, 87, 0.2)',
+                    borderColor: '#2E8B57',
+                    pointBackgroundColor: '#228B22',
+                    pointBorderColor: '#fff',
+                    pointBorderWidth: 2,
+                    borderWidth: 2
                 }]
             },
             options: {
                 responsive: true,
-                maintainAspectRatio: false
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: true,
+                        labels: {
+                            font: {
+                                family: 'Cairo'
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    r: {
+                        beginAtZero: true,
+                        max: 10,
+                        grid: {
+                            color: 'rgba(46, 139, 87, 0.2)'
+                        },
+                        angleLines: {
+                            color: 'rgba(46, 139, 87, 0.2)'
+                        }
+                    }
+                }
             }
         });
 
@@ -681,111 +748,102 @@
         const polarChart = new Chart(document.getElementById('polarChart'), {
             type: 'polarArea',
             data: {
-                labels: ['Water', 'Nutrients', 'Light', 'Temperature', 'Humidity', 'pH'],
+                labels: ['الماء', 'المغذيات', 'الضوء', 'الحرارة', 'الرطوبة', 'الحموضة'],
                 datasets: [{
                     data: [11, 16, 7, 14, 12, 9],
                     backgroundColor: [
-                        '#059669',
-                        '#047857',
-                        '#065f46',
-                        '#064e3b',
-                        '#022c22',
-                        '#34d399'
-                    ]
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false
-            }
-        });
-
-        // Bubble Chart
-        const bubbleChart = new Chart(document.getElementById('bubbleChart'), {
-            type: 'bubble',
-            data: {
-                datasets: [{
-                    label: 'Growth Correlation',
-                    data: [
-                        { x: 10, y: 20, r: 15 },
-                        { x: 15, y: 10, r: 10 },
-                        { x: 20, y: 30, r: 25 },
-                        { x: 25, y: 15, r: 20 },
-                        { x: 30, y: 25, r: 15 }
+                        '#2E8B57',
+                        '#228B22',
+                        '#32CD32',
+                        '#98FB98',
+                        '#1B5E20',
+                        '#66BB6A'
                     ],
-                    backgroundColor: 'rgba(5, 150, 105, 0.6)'
+                    borderColor: '#fff',
+                    borderWidth: 2
                 }]
             },
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
-                scales: {
-                    x: {
-                        beginAtZero: true
-                    },
-                    y: {
-                        beginAtZero: true
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: 'bottom',
+                        labels: {
+                            font: {
+                                family: 'Cairo'
+                            }
+                        }
                     }
                 }
             }
         });
 
-        // Scatter Chart
-        const scatterChart = new Chart(document.getElementById('scatterChart'), {
-            type: 'scatter',
-            data: {
-                datasets: [{
-                    label: 'Temperature vs Growth',
-                    data: [
-                        { x: 15, y: 20 },
-                        { x: 18, y: 25 },
-                        { x: 20, y: 30 },
-                        { x: 22, y: 35 },
-                        { x: 25, y: 40 }
-                    ],
-                    backgroundColor: '#059669'
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                scales: {
-                    x: {
-                        beginAtZero: true
-                    },
-                    y: {
-                        beginAtZero: true
-                    }
-                }
-            }
-        });
+
 
         // Update values and charts periodically
         setInterval(() => {
             // Generate random values
-            temperature = Math.floor(Math.random() * (30 - 10 + 1)) + 10;
-            humidity = Math.floor(Math.random() * (100 - 40 + 1)) + 40;
+            temperature = Math.floor(Math.random() * (35 - 15 + 1)) + 15;
+            humidity = Math.floor(Math.random() * (90 - 40 + 1)) + 40;
+            light = Math.floor(Math.random() * (1200 - 400 + 1)) + 400;
+            growth = Math.floor(Math.random() * (100 - 70 + 1)) + 70;
 
             // Update temperature chart
-            temperatureChart.data.datasets[0].data = [temperature, 30 - temperature];
+            temperatureChart.data.datasets[0].data = [temperature, 40 - temperature];
             temperatureChart.data.datasets[0].backgroundColor = [
-                isInOptimalRange(temperature, { min: 18, max: 25 }) ? '#059669' : '#ef4444',
-                '#e2e8f0'
+                isInOptimalRange(temperature, { min: 18, max: 28 }) ? '#2E8B57' : '#ef4444',
+                '#e9ecef'
             ];
             temperatureChart.update();
 
             // Update humidity chart
             humidityChart.data.datasets[0].data = [humidity, 100 - humidity];
             humidityChart.data.datasets[0].backgroundColor = [
-                isInOptimalRange(humidity, { min: 60, max: 80 }) ? '#059669' : '#ef4444',
-                '#e2e8f0'
+                isInOptimalRange(humidity, { min: 60, max: 80 }) ? '#2E8B57' : '#ef4444',
+                '#e9ecef'
             ];
             humidityChart.update();
 
             // Update displayed values
             document.getElementById('temperatureValue').textContent = `${temperature}°C`;
             document.getElementById('humidityValue').textContent = `${humidity}%`;
-        }, 2000);
+            document.getElementById('temperatureDisplay').textContent = `${temperature}°C`;
+            document.getElementById('humidityDisplay').textContent = `${humidity}%`;
+            document.getElementById('lightDisplay').textContent = `${light} lux`;
+            document.getElementById('growthDisplay').textContent = `${growth}%`;
+
+            // Update status indicators
+            updateStatus(temperature, { min: 18, max: 28 }, 'temperatureStatus');
+            updateStatus(humidity, { min: 60, max: 80 }, 'humidityStatus');
+            
+            // Update light status
+            const lightStatus = document.getElementById('lightStatus');
+            if (light >= 800) {
+                lightStatus.textContent = 'ممتازة';
+                lightStatus.className = 'stat-status status-optimal';
+            } else if (light >= 500) {
+                lightStatus.textContent = 'جيدة';
+                lightStatus.className = 'stat-status status-warning';
+            } else {
+                lightStatus.textContent = 'ضعيفة';
+                lightStatus.className = 'stat-status status-danger';
+            }
+
+            // Update growth status
+            const growthStatus = document.getElementById('growthStatus');
+            if (growth >= 85) {
+                growthStatus.textContent = 'ممتاز';
+                growthStatus.className = 'stat-status status-optimal';
+            } else if (growth >= 70) {
+                growthStatus.textContent = 'جيد';
+                growthStatus.className = 'stat-status status-warning';
+            } else {
+                growthStatus.textContent = 'يحتاج تحسين';
+                growthStatus.className = 'stat-status status-danger';
+            }
+        }, 3000);
     </script>
 </body>
 </html>
