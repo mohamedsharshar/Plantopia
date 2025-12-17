@@ -247,7 +247,13 @@
             margin: 0 20px;
         }
 
-        {{-- Our Services  --}} .our-services {
+            {
+                {
+                -- Our Services --
+            }
+        }
+
+        .our-services {
             background-color: #f7f7f7;
             padding: 60px 0;
         }
@@ -820,8 +826,7 @@
                 <div class="accordion-item">
                     <h2 class="accordion-header" id="faqHeadingThree">
                         <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                            data-bs-target="#faqCollapseThree" aria-expanded="false"
-                            aria-controls="faqCollapseThree">
+                            data-bs-target="#faqCollapseThree" aria-expanded="false" aria-controls="faqCollapseThree">
                             Can I return plants if they are not suited for my space?
                         </button>
                     </h2>
@@ -901,8 +906,8 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <label for="name">Name</label>
-                                <input type="text" name="name" class="form-control" id="name"
-                                    placeholder="Your Name" required>
+                                <input type="text" name="name" class="form-control" id="name" placeholder="Your Name"
+                                    required>
                             </div>
                             <div class="col-md-6">
                                 <label for="email">Email</label>
@@ -911,7 +916,8 @@
                             </div>
                             <div class="col-md-12">
                                 <label for="message">Message</label>
-                                <textarea name="message" class="form-control" id="message" rows="4" placeholder="Your Message" required></textarea>
+                                <textarea name="message" class="form-control" id="message" rows="4"
+                                    placeholder="Your Message" required></textarea>
                             </div>
                             <div class="col-md-12 text-center mt-3">
                                 <button type="submit" class="btn btn-success">Send Message</button>
@@ -992,8 +998,7 @@
                     <h5 class="mb-4">Newsletter</h5>
                     <form action="{{ route('subscribe') }}" method="POST" class="d-flex">
                         @csrf
-                        <input type="email" name="email" class="form-control me-2" placeholder="Your Email"
-                            required>
+                        <input type="email" name="email" class="form-control me-2" placeholder="Your Email" required>
                         <button type="submit" class="btn btn-success">Subscribe</button>
                     </form>
                     <p class="small mt-3">Stay updated with our latest news and offers.</p>
@@ -1008,7 +1013,7 @@
             <div class="row mt-4">
                 <div class="col text-center">
                     <p class="mb-0">
-                        © 2024 Plantopia. All Rights Reserved. | <a href="/privacy-policy" class="text-light">Privacy
+                        © 2025 Plantopia. All Rights Reserved. | <a href="/privacy-policy" class="text-light">Privacy
                             Policy</a>
 
                     </p>

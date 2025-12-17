@@ -1,22 +1,29 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Plant Monitoring Dashboard</title>
+    <title>البيانات المباشرة - Plantopia</title>
     <link rel="icon" href="./images/leaf.png">
+    
+    <!-- Bootstrap RTL CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
+    
     <style>
         :root {
-            --sidebar-width: 256px;
+            --plantopia-primary: #2E8B57;
+            --plantopia-secondary: #228B22;
+            --plantopia-accent: #32CD32;
+            --plantopia-light: #98FB98;
+            --plantopia-dark: #1B5E20;
+            --sidebar-width: 280px;
             --sidebar-width-collapsed: 80px;
-            --primary-color: #059669;
-            --hover-color: #047857;
-            --bg-color: #f3f4f6;
-            --card-bg: #ffffff;
-            --text-primary: #1f2937;
-            --text-secondary: #6b7280;
         }
 
         * {
@@ -26,161 +33,193 @@
         }
 
         body {
-            font-family: system-ui, -apple-system, sans-serif;
-            background-color: var(--bg-color);
-            display: flex;
+            font-family: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
             min-height: 100vh;
         }
 
-        .sidebar {
-            background-color: var(--primary-color);
-            width: var(--sidebar-width);
-            height: 100vh;
-            position: fixed;
-            color: white;
-            transition: width 0.3s ease;
-            padding: 1rem;
-            z-index: 1000;
+        /* Navigation Bar */
+        .navbar-custom {
+            background: linear-gradient(135deg, var(--plantopia-primary), var(--plantopia-secondary));
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            padding: 1rem 0;
         }
 
-        .sidebar.collapsed {
-            width: var(--sidebar-width-collapsed);
+        .navbar-brand {
+            font-family: 'Cairo', sans-serif;
+            font-size: 2rem;
+            color: white !important;
+            font-weight: 700;
         }
 
-        .sidebar-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 2rem;
+        .navbar-brand:before {
+            content: '🌱 ';
+            margin-left: 10px;
         }
 
-        .toggle-btn {
-            background: none;
+        .nav-link {
+            color: rgba(255,255,255,0.9) !important;
+            font-weight: 500;
+            font-size: 1.1rem;
+            margin: 0 10px;
+            padding: 8px 16px !important;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background: rgba(255,255,255,0.2);
+            color: white !important;
+            transform: translateY(-2px);
+        }
+
+        .dropdown-menu {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
             border: none;
+            border-radius: 15px;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 2rem 0;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, var(--plantopia-primary), var(--plantopia-secondary));
             color: white;
-            cursor: pointer;
-            font-size: 1.25rem;
-        }
-
-        .nav-menu {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-        }
-
-        .nav-item {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            padding: 0.75rem;
-            color: white;
-            text-decoration: none;
-            border-radius: 0.375rem;
-            transition: background-color 0.2s;
-        }
-
-        .nav-item:hover {
-            background-color: var(--hover-color);
-        }
-
-        .settings-dropdown {
+            padding: 3rem 0;
+            margin-bottom: 3rem;
             position: relative;
+            overflow: hidden;
         }
 
-        .settings-btn {
-            width: 100%;
-            background: none;
-            border: none;
-            color: white;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            padding: 0.75rem;
-            border-radius: 0.375rem;
-        }
-
-        .settings-btn:hover {
-            background-color: var(--hover-color);
-        }
-
-        .dropdown-content {
-            display: none;
+        .page-header::before {
+            content: '';
             position: absolute;
-            left: 95%;
             top: 0;
-            background-color: var(--card-bg);
-            min-width: 200px;
-            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
-            border-radius: 0.375rem;
-            margin-left: 0.5rem;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="plant" patternUnits="userSpaceOnUse" width="40" height="40"><path d="M20 8C16 12 16 20 20 24C24 20 24 12 20 8M20 24C16 28 16 36 20 40C24 36 24 28 20 24" fill="rgba(255,255,255,0.05)"/></pattern></defs><rect width="100" height="100" fill="url(%23plant)"/></svg>') repeat;
         }
 
-        .dropdown-content a {
-            color: var(--text-primary);
-            padding: 0.75rem 1rem;
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
+        .page-header .container {
+            position: relative;
+            z-index: 2;
         }
 
-
-        .dropdown-content a:hover {
-            background-color: var(--bg-color);
+        .page-title {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
         }
 
-        .settings-dropdown:hover .dropdown-content {
-            display: block;
+        .page-subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
         }
 
-        #main-content {
-            margin-left: var(--sidebar-width);
+        /* Stats Cards */
+        .stats-row {
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 20px;
             padding: 2rem;
-            width: 100%;
-            transition: margin-left 0.3s ease;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border-top: 4px solid var(--plantopia-primary);
+            height: 100%;
         }
 
-        #main-content.expanded {
-            margin-left: var(--sidebar-width-collapsed);
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(46, 139, 87, 0.15);
         }
 
-        h1 {
-            color: var(--text-primary);
-            font-size: 1.5rem;
-            font-weight: bold;
-            margin-bottom: 2rem;
-        }
-
-        .metrics-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .metric-card {
-            background-color: var(--card-bg);
-            border-radius: 0.5rem;
-            padding: 1.5rem;
-            box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1);
-        }
-
-        .card-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+        .stat-icon {
+            font-size: 3rem;
+            color: var(--plantopia-primary);
             margin-bottom: 1rem;
         }
 
-        .card-header h3 {
-            color: var(--text-primary);
-            font-size: 1.125rem;
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--plantopia-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .stat-status {
+            margin-top: 1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .status-optimal {
+            background: rgba(50, 205, 50, 0.2);
+            color: var(--plantopia-dark);
+        }
+
+        .status-warning {
+            background: rgba(255, 193, 7, 0.2);
+            color: #856404;
+        }
+
+        .status-danger {
+            background: rgba(220, 53, 69, 0.2);
+            color: #721c24;
+        }
+
+        /* Chart Cards */
+        .chart-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            margin-bottom: 2rem;
+            border-top: 4px solid var(--plantopia-primary);
+        }
+
+        .chart-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(46, 139, 87, 0.15);
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #f8f9fa;
+        }
+
+        .chart-title {
+            font-size: 1.5rem;
             font-weight: 600;
+            color: var(--plantopia-primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
 
         .chart-container {
             position: relative;
-            height: 200px;
+            height: 300px;
         }
 
         .metric-value {
@@ -188,167 +227,323 @@
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            font-size: 1.875rem;
+            font-size: 2.5rem;
             font-weight: bold;
-            color: var(--text-primary);
+            color: var(--plantopia-primary);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
         }
 
+        /* Live Indicator */
+        .live-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(50, 205, 50, 0.2);
+            color: var(--plantopia-dark);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--plantopia-accent);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Responsive */
         @media (max-width: 768px) {
-            .sidebar {
-                width: var(--sidebar-width-collapsed);
+            .page-title {
+                font-size: 2rem;
             }
+            
+            .page-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .stat-card {
+                margin-bottom: 1.5rem;
+            }
+            
+            .chart-container {
+                height: 250px;
+            }
+        }
 
-            .nav-text {
-                display: none;
-            }
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(46, 139, 87, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--plantopia-primary);
+            animation: spin 1s ease-in-out infinite;
+        }
 
-            #main-content {
-                margin-left: var(--sidebar-width-collapsed);
-            }
-
-            .metrics-grid {
-                grid-template-columns: 1fr;
-            }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
         }
     </style>
 </head>
 <body>
-    <div class="sidebar" id="sidebar">
-        <div class="sidebar-header">
-            <i data-lucide="layout-dashboard" class="icon-large"></i>
-            <button id="toggleSidebar" class="toggle-btn">←</button>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom">
+        <div class="container">
+            <a class="navbar-brand" href="{{ route('home') }}">Plantopia</a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ route('home') }}">الرئيسية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="{{ url('/live-data') }}">البيانات المباشرة</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ route('about') }}">من نحن</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ route('contact') }}">اتصل بنا</a>
+                    </li>
+                </ul>
+                
+                <ul class="navbar-nav">
+                    @auth
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                                <i class="fas fa-user-circle me-2"></i>
+                                {{ Auth::user()->name }}
+                            </a>
+                            <ul class="dropdown-menu">
+                                @if(Auth::user()->hasRole('admin'))
+                                    <li><a class="dropdown-item" href="{{ route('admin.dashboard') }}">
+                                        <i class="fas fa-tachometer-alt me-2"></i>لوحة التحكم
+                                    </a></li>
+                                @endif
+                                <li><a class="dropdown-item" href="{{ route('dashboard') }}">
+                                    <i class="fas fa-leaf me-2"></i>حديقتي
+                                </a></li>
+                                <li><a class="dropdown-item" href="{{ route('profile.edit') }}">
+                                    <i class="fas fa-user me-2"></i>الملف الشخصي
+                                </a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li>
+                                    <form action="{{ route('logout') }}" method="POST" class="d-inline">
+                                        @csrf
+                                        <button type="submit" class="dropdown-item">
+                                            <i class="fas fa-sign-out-alt me-2"></i>تسجيل الخروج
+                                        </button>
+                                    </form>
+                                </li>
+                            </ul>
+                        </li>
+                    @else
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ route('login') }}">
+                                <i class="fas fa-sign-in-alt me-1"></i>تسجيل الدخول
+                            </a>
+                        </li>
+                    @endauth
+                </ul>
+            </div>
         </div>
+    </nav>
 
-        <nav class="nav-menu">
-            <a href={{ route('dashboard') }} class="nav-item">
-                <i data-lucide="home"></i>
-                <span class="nav-text">Home</span>
-            </a>
-            <a href={{ url('/about') }} class="nav-item">
-                <i data-lucide="info"></i>
-                <span class="nav-text">About</span>
-            </a>
-            <div class="nav-item settings-dropdown">
-                <button class="settings-btn">
-                    <i data-lucide="settings"></i>
-                    <span class="nav-text">Settings</span>
-                </button>
-                <div class="dropdown-content">
-                    <a href={{ route('profile.edit') }}>Profile</a>
-                    <a href={{ route('logout') }} class="logout-btn">
-                        <i data-lucide="log-out"></i>
-                        Logout
-                    </a>
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h1 class="page-title">
+                        <i class="fas fa-chart-line me-3"></i>
+                        البيانات المباشرة
+                    </h1>
+                    <p class="page-subtitle">
+                        مراقبة مستمرة لحالة النباتات والظروف البيئية في الوقت الفعلي
+                    </p>
+                </div>
+                <div class="col-lg-4 text-end">
+                    <div class="live-indicator">
+                        <div class="live-dot"></div>
+                        مباشر الآن
+                    </div>
                 </div>
             </div>
-        </nav>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container main-content">
+        <!-- Stats Row -->
+        <div class="row stats-row">
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-thermometer-half"></i>
+                    </div>
+                    <div class="stat-value" id="temperatureDisplay">22°C</div>
+                    <div class="stat-label">درجة الحرارة</div>
+                    <div class="stat-status status-optimal" id="temperatureStatus">
+                        مثالية
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-tint"></i>
+                    </div>
+                    <div class="stat-value" id="humidityDisplay">65%</div>
+                    <div class="stat-label">الرطوبة</div>
+                    <div class="stat-status status-optimal" id="humidityStatus">
+                        مثالية
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-sun"></i>
+                    </div>
+                    <div class="stat-value" id="lightDisplay">850 lux</div>
+                    <div class="stat-label">شدة الإضاءة</div>
+                    <div class="stat-status status-optimal" id="lightStatus">
+                        جيدة
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <div class="stat-value" id="growthDisplay">87%</div>
+                    <div class="stat-label">معدل النمو</div>
+                    <div class="stat-status status-optimal" id="growthStatus">
+                        ممتاز
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Row -->
+        <div class="row">
+            <!-- Temperature Chart -->
+            <div class="col-lg-6 mb-4">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3 class="chart-title">
+                            <i class="fas fa-thermometer-half"></i>
+                            درجة الحرارة
+                        </h3>
+                        <div class="loading" id="tempLoading" style="display: none;"></div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="temperatureChart"></canvas>
+                        <div class="metric-value" id="temperatureValue">22°C</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Humidity Chart -->
+            <div class="col-lg-6 mb-4">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3 class="chart-title">
+                            <i class="fas fa-tint"></i>
+                            الرطوبة
+                        </h3>
+                        <div class="loading" id="humidityLoading" style="display: none;"></div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="humidityChart"></canvas>
+                        <div class="metric-value" id="humidityValue">65%</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Growth Trends -->
+            <div class="col-lg-6 mb-4">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3 class="chart-title">
+                            <i class="fas fa-chart-line"></i>
+                            اتجاهات النمو
+                        </h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="lineChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Monthly Data -->
+            <div class="col-lg-6 mb-4">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3 class="chart-title">
+                            <i class="fas fa-chart-bar"></i>
+                            البيانات الشهرية
+                        </h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="barChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Plant Health Metrics -->
+            <div class="col-lg-6 mb-4">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3 class="chart-title">
+                            <i class="fas fa-heartbeat"></i>
+                            مؤشرات صحة النبات
+                        </h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="radarChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Distribution Analysis -->
+            <div class="col-lg-6 mb-4">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3 class="chart-title">
+                            <i class="fas fa-chart-pie"></i>
+                            تحليل التوزيع
+                        </h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="polarChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 
-    <main id="main-content">
-        <h1>Plant Monitoring Dashboard</h1>
-
-        <div class="metrics-grid">
-            <div class="metric-card">
-                <div class="card-header">
-                    <h3>Temperature</h3>
-                    <i data-lucide="thermometer"></i>
-                </div>
-                <div class="chart-container">
-                    <canvas id="temperatureChart"></canvas>
-                    <div class="metric-value" id="temperatureValue">22°C</div>
-                </div>
-            </div>
-
-            <div class="metric-card">
-                <div class="card-header">
-                    <h3>Humidity</h3>
-                    <i data-lucide="droplets"></i>
-                </div>
-                <div class="chart-container">
-                    <canvas id="humidityChart"></canvas>
-                    <div class="metric-value" id="humidityValue">65%</div>
-                </div>
-            </div>
-
-            <div class="metric-card">
-                <div class="card-header">
-                    <h3>Growth Trends</h3>
-                    <i data-lucide="trending-up"></i>
-                </div>
-                <div class="chart-container">
-                    <canvas id="lineChart"></canvas>
-                </div>
-            </div>
-
-            <div class="metric-card">
-                <div class="card-header">
-                    <h3>Monthly Data</h3>
-                    <i data-lucide="bar-chart"></i>
-                </div>
-                <div class="chart-container">
-                    <canvas id="barChart"></canvas>
-                </div>
-            </div>
-
-            <div class="metric-card">
-                <div class="card-header">
-                    <h3>Plant Health Metrics</h3>
-                    <i data-lucide="activity"></i>
-                </div>
-                <div class="chart-container">
-                    <canvas id="radarChart"></canvas>
-                </div>
-            </div>
-
-            <div class="metric-card">
-                <div class="card-header">
-                    <h3>Distribution Analysis</h3>
-                    <i data-lucide="pie-chart"></i>
-                </div>
-                <div class="chart-container">
-                    <canvas id="polarChart"></canvas>
-                </div>
-            </div>
-
-            <div class="metric-card">
-                <div class="card-header">
-                    <h3>Growth Analysis</h3>
-                    <i data-lucide="circle"></i>
-                </div>
-                <div class="chart-container">
-                    <canvas id="bubbleChart"></canvas>
-                </div>
-            </div>
-
-            <div class="metric-card">
-                <div class="card-header">
-                    <h3>Correlation Data</h3>
-                    <i data-lucide="scatter-chart"></i>
-                </div>
-                <div class="chart-container">
-                    <canvas id="scatterChart"></canvas>
-                </div>
-            </div>
-        </div>
-    </main>
-
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
     <script>
-
-        // Initialize Lucide icons
-        lucide.createIcons();
-
-        // Sidebar toggle functionality
-        const sidebar = document.getElementById('sidebar');
-        const mainContent = document.getElementById('main-content');
-        const toggleBtn = document.getElementById('toggleSidebar');
-        let isOpen = true;
-
-        toggleBtn.addEventListener('click', () => {
-            isOpen = !isOpen;
-            sidebar.classList.toggle('collapsed');
-            mainContent.classList.toggle('expanded');
-            toggleBtn.textContent = isOpen ? '←' : '→';
-        });
 
         // Chart configuration and data
         function createDoughnutChart(canvasId, initialValue, maxValue, optimalRange) {
@@ -357,11 +552,11 @@
                 datasets: [{
                     data: [initialValue, maxValue - initialValue],
                     backgroundColor: [
-                        isInOptimalRange(initialValue, optimalRange) ? '#059669' : '#ef4444',
-                        '#e2e8f0'
+                        isInOptimalRange(initialValue, optimalRange) ? '#2E8B57' : '#ef4444',
+                        '#e9ecef'
                     ],
                     borderWidth: 0,
-                    cutout: '70%'
+                    cutout: '75%'
                 }]
             };
 
@@ -387,15 +582,31 @@
             return value >= range.min && value <= range.max;
         }
 
+        function updateStatus(value, range, statusElementId) {
+            const statusElement = document.getElementById(statusElementId);
+            if (isInOptimalRange(value, range)) {
+                statusElement.textContent = 'مثالية';
+                statusElement.className = 'stat-status status-optimal';
+            } else if (value < range.min) {
+                statusElement.textContent = 'منخفضة';
+                statusElement.className = 'stat-status status-warning';
+            } else {
+                statusElement.textContent = 'مرتفعة';
+                statusElement.className = 'stat-status status-danger';
+            }
+        }
+
         // Shared data for charts
-        const labels = ['January', 'February', 'March', 'April', 'May', 'June'];
-        const monthlyData = [12, 19, 3, 5, 2, 3];
+        const labels = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو'];
+        const monthlyData = [12, 19, 15, 25, 22, 30];
 
         // Initialize all charts
         let temperature = 22;
         let humidity = 65;
+        let light = 850;
+        let growth = 87;
 
-        const temperatureChart = createDoughnutChart('temperatureChart', temperature, 30, { min: 18, max: 25 });
+        const temperatureChart = createDoughnutChart('temperatureChart', temperature, 40, { min: 18, max: 28 });
         const humidityChart = createDoughnutChart('humidityChart', humidity, 100, { min: 60, max: 80 });
 
         // Line Chart

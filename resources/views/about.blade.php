@@ -56,7 +56,7 @@
         }
 
         .nav-link {
-            color: rgba(255,255,255,0.9) !important;
+            color: rgba(255, 255, 255, 0.9) !important;
             font-weight: 500;
             font-size: 1.1rem;
             margin: 0 10px;
@@ -66,7 +66,7 @@
         }
 
         .nav-link:hover {
-            background: rgba(255,255,255,0.2);
+            background: rgba(255, 255, 255, 0.2);
             color: white !important;
             transform: translateY(-2px);
         }
@@ -106,7 +106,7 @@
             font-size: 4rem;
             font-weight: 700;
             margin-bottom: 1rem;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
         }
 
         .hero-subtitle {
@@ -125,7 +125,7 @@
             background: white;
             border-radius: 25px;
             padding: 3rem;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
             border-top: 5px solid var(--plantopia-primary);
             transition: all 0.3s ease;
         }
@@ -176,19 +176,23 @@
         }
 
         .team-member {
-            background: rgba(255,255,255,0.95);
+            background: rgba(255, 255, 255, 0.95);
             border-radius: 25px;
             padding: 2rem;
-            margin-bottom: 2rem;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
             transition: all 0.4s ease;
             position: relative;
             z-index: 2;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
         }
 
         .team-member:hover {
             transform: translateY(-15px);
-            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
         }
 
         .team-member img {
@@ -196,6 +200,7 @@
             height: 150px;
             border-radius: 50%;
             object-fit: cover;
+            object-position: top center;
             border: 5px solid var(--plantopia-light);
             margin-bottom: 1.5rem;
             transition: all 0.3s ease;
@@ -256,9 +261,13 @@
             padding: 2rem;
             background: white;
             border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
             transition: all 0.3s ease;
-            margin-bottom: 2rem;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
         }
 
         .skill-item:hover {
@@ -292,7 +301,7 @@
         }
 
         .footer a {
-            color: rgba(255,255,255,0.8);
+            color: rgba(255, 255, 255, 0.8);
             text-decoration: none;
             transition: all 0.3s ease;
         }
@@ -305,7 +314,7 @@
             display: inline-block;
             width: 45px;
             height: 45px;
-            background: rgba(255,255,255,0.1);
+            background: rgba(255, 255, 255, 0.1);
             border-radius: 50%;
             text-align: center;
             line-height: 45px;
@@ -337,17 +346,17 @@
             .hero-title {
                 font-size: 2.5rem;
             }
-            
+
             .team-member {
                 text-align: center;
                 padding: 1.5rem;
             }
-            
+
             .team-member img {
                 width: 120px;
                 height: 120px;
             }
-            
+
             .about-card {
                 padding: 2rem;
             }
@@ -355,76 +364,7 @@
     </style>
 
     <!-- Navigation -->
-    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
-        <div class="container">
-            <a class="navbar-brand" href="{{ route('home') }}">Plantopia</a>
-            
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav me-auto">
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ route('home') }}">الرئيسية</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ url('/live-data') }}">البيانات المباشرة</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link active" href="{{ route('about') }}">من نحن</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ route('contact') }}">اتصل بنا</a>
-                    </li>
-                </ul>
-                
-                <ul class="navbar-nav">
-                    @auth
-                        <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
-                                <i class="bi bi-person-circle me-2"></i>
-                                {{ Auth::user()->name }}
-                            </a>
-                            <ul class="dropdown-menu">
-                                @if(Auth::user()->hasRole('admin'))
-                                    <li><a class="dropdown-item" href="{{ route('admin.dashboard') }}">
-                                        <i class="fas fa-tachometer-alt me-2"></i>لوحة التحكم
-                                    </a></li>
-                                @endif
-                                <li><a class="dropdown-item" href="{{ route('dashboard') }}">
-                                    <i class="fas fa-leaf me-2"></i>حديقتي
-                                </a></li>
-                                <li><a class="dropdown-item" href="{{ route('profile.edit') }}">
-                                    <i class="fas fa-user me-2"></i>الملف الشخصي
-                                </a></li>
-                                <li><hr class="dropdown-divider"></li>
-                                <li>
-                                    <form action="{{ route('logout') }}" method="POST" class="d-inline">
-                                        @csrf
-                                        <button type="submit" class="dropdown-item">
-                                            <i class="fas fa-sign-out-alt me-2"></i>تسجيل الخروج
-                                        </button>
-                                    </form>
-                                </li>
-                            </ul>
-                        </li>
-                    @else
-                        <li class="nav-item">
-                            <a class="nav-link" href="{{ route('login') }}">
-                                <i class="fas fa-sign-in-alt me-1"></i>تسجيل الدخول
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="{{ route('register') }}">
-                                <i class="fas fa-user-plus me-1"></i>إنشاء حساب
-                            </a>
-                        </li>
-                    @endauth
-                </ul>
-            </div>
-        </div>
-    </nav>
+    @include('partials.public-navbar')
 
     <!-- Hero Section -->
     <section class="hero-about">
@@ -444,7 +384,8 @@
         <div class="container">
             <div class="row align-items-center mb-5">
                 <div class="col-lg-6 mb-4">
-                    <div style="background: linear-gradient(135deg, var(--plantopia-primary), var(--plantopia-secondary)); border-radius: 25px; padding: 2rem; text-align: center;">
+                    <div
+                        style="background: linear-gradient(135deg, var(--plantopia-primary), var(--plantopia-secondary)); border-radius: 25px; padding: 2rem; text-align: center;">
                         <div style="font-size: 8rem; margin-bottom: 1rem;">🌱</div>
                         <h3 style="color: white; margin: 0;">رؤيتنا للمستقبل</h3>
                     </div>
@@ -470,16 +411,16 @@
     <section class="team-section">
         <div class="container">
             <h2 class="section-title">فريق العمل</h2>
-            
+
             <div class="row">
                 <!-- Team Member 1 -->
                 <div class="col-lg-4 col-md-6 mb-4">
                     <div class="team-member text-center fade-in">
-                        <img src="./images/sharshar.jpg" alt="Mohamed SharShar">
+                        <img src="./images/sharshar.png" alt="Mohamed SharShar">
                         <h5>محمد شرشر</h5>
                         <div class="team-role">مطور Full Stack</div>
                         <p class="team-description">
-                            مطور متكامل متخصص في Laravel و PHP و React.js. 
+                            مطور متكامل متخصص في Laravel و PHP و React.js.
                             شغوف ببناء تطبيقات ويب قابلة للتطوير وعالية الأداء.
                         </p>
                         <a href="./Mohamed SharShar.pdf" class="btn-cv" target="_blank">
@@ -495,7 +436,7 @@
                         <h5>أحمد الشريف</h5>
                         <div class="team-role">مطور Frontend</div>
                         <p class="team-description">
-                            مطور واجهات أمامية متخصص في React.js، يركز على إنشاء 
+                            مطور واجهات أمامية متخصص في React.js، يركز على إنشاء
                             واجهات مستخدم بديهية ومتجاوبة تعزز تجربة المستخدم.
                         </p>
                         <a href="#" class="btn-cv" target="_blank">
@@ -511,7 +452,7 @@
                         <h5>شهد الرشيدي</h5>
                         <div class="team-role">مصممة UI/UX</div>
                         <p class="team-description">
-                            مصممة واجهات ومتخصصة في Figma. تتخصص في إنشاء تصاميم 
+                            مصممة واجهات ومتخصصة في Figma. تتخصص في إنشاء تصاميم
                             تركز على المستخدم وتجمع بين الوظائفية والجمال.
                         </p>
                         <a href="#" class="btn-cv" target="_blank">
@@ -530,7 +471,7 @@
                 <h2 style="color: var(--plantopia-primary); font-size: 2.5rem; font-weight: 700;">خبراتنا التقنية</h2>
                 <p style="color: #666; font-size: 1.2rem;">التقنيات والأدوات التي نستخدمها لتطوير حلول مبتكرة</p>
             </div>
-            
+
             <div class="row">
                 <div class="col-lg-3 col-md-6">
                     <div class="skill-item fade-in">
@@ -541,7 +482,7 @@
                         <p>إطار عمل PHP قوي للتطوير السريع</p>
                     </div>
                 </div>
-                
+
                 <div class="col-lg-3 col-md-6">
                     <div class="skill-item fade-in">
                         <div class="skill-icon">
@@ -551,7 +492,7 @@
                         <p>مكتبة JavaScript لبناء واجهات تفاعلية</p>
                     </div>
                 </div>
-                
+
                 <div class="col-lg-3 col-md-6">
                     <div class="skill-item fade-in">
                         <div class="skill-icon">
@@ -561,7 +502,7 @@
                         <p>قاعدة بيانات موثوقة وسريعة</p>
                     </div>
                 </div>
-                
+
                 <div class="col-lg-3 col-md-6">
                     <div class="skill-item fade-in">
                         <div class="skill-icon">
@@ -622,8 +563,7 @@
                     <h5 class="mb-4">Newsletter</h5>
                     <form action="{{ route('subscribe') }}" method="POST" class="d-flex">
                         @csrf
-                        <input type="email" name="email" class="form-control me-2" placeholder="Your Email"
-                            required>
+                        <input type="email" name="email" class="form-control me-2" placeholder="Your Email" required>
                         <button type="submit" class="btn btn-success">Subscribe</button>
                     </form>
                     <p class="small mt-3">Stay updated with our latest news and offers.</p>
@@ -638,7 +578,7 @@
             <div class="row mt-4">
                 <div class="col text-center">
                     <p class="mb-0">
-                        © 2024 Plantopia. All Rights Reserved. | <a href="/privacy-policy" class="text-light">Privacy
+                        © 2025 Plantopia. All Rights Reserved. | <a href="/privacy-policy" class="text-light">Privacy
                             Policy</a>
 
                     </p>
@@ -648,7 +588,7 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    
+
     <!-- Custom JS -->
     <script>
         // Fade in animation on scroll
@@ -657,7 +597,7 @@
             rootMargin: '0px 0px -50px 0px'
         };
 
-        const observer = new IntersectionObserver(function(entries) {
+        const observer = new IntersectionObserver(function (entries) {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     entry.target.style.animationDelay = '0.2s';
@@ -671,7 +611,7 @@
         });
 
         // Navbar scroll effect
-        window.addEventListener('scroll', function() {
+        window.addEventListener('scroll', function () {
             const navbar = document.querySelector('.navbar');
             if (window.scrollY > 50) {
                 navbar.style.background = 'rgba(46, 139, 87, 0.95)';
