@@ -28,12 +28,22 @@ class RegisteredUserController extends Controller
      *
      * @throws \Illuminate\Validation\ValidationException
      */
-    public function store(Request $request): RedirectResponse
+    public function store(Request $request)
     {
         $request->validate([
             'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
+            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:' . User::class],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
+            'terms' => ['accepted'],
+        ], [
+            'name.required' => 'الاسم مطلوب',
+            'name.max' => 'الاسم يجب ألا يزيد عن 255 حرف',
+            'email.required' => 'البريد الإلكتروني مطلوب',
+            'email.email' => 'يجب إدخال بريد إلكتروني صحيح',
+            'email.unique' => 'هذا البريد الإلكتروني مستخدم بالفعل',
+            'password.required' => 'كلمة المرور مطلوبة',
+            'password.confirmed' => 'تأكيد كلمة المرور غير متطابق',
+            'terms.accepted' => 'يجب الموافقة على الشروط والأحكام',
         ]);
 
         $user = User::create([
@@ -46,6 +56,23 @@ class RegisteredUserController extends Controller
 
         Auth::login($user);
 
-        return redirect(RouteServiceProvider::HOME);
+        // تحديد وجهة التحويل
+        $redirectUrl = route('home');
+
+        // إذا كان الطلب AJAX، أرجع JSON response
+        if ($request->wantsJson() || $request->ajax()) {
+            return response()->json([
+                'success' => true,
+                'message' => 'تم إنشاء الحساب بنجاح',
+                'redirect' => $redirectUrl,
+                'user' => [
+                    'name' => $user->name,
+                    'email' => $user->email,
+                ]
+            ]);
+        }
+
+        // إذا كان طلب عادي، أرجع redirect
+        return redirect($redirectUrl);
     }
 }

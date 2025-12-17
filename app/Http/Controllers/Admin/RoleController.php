@@ -16,7 +16,7 @@ class RoleController extends Controller
 
     public function index()
     {
-        $roles = Role::with('permissions')->paginate(10);
+        $roles = Role::with(['permissions', 'users'])->paginate(10);
         return view('admin.roles.index', compact('roles'));
     }
 
@@ -44,11 +44,13 @@ class RoleController extends Controller
 
     public function show(Role $role)
     {
+        $role->load(['permissions', 'users']);
         return view('admin.roles.show', compact('role'));
     }
 
     public function edit(Role $role)
     {
+        $role->load(['permissions', 'users']);
         $permissions = Permission::all();
         return view('admin.roles.edit', compact('role', 'permissions'));
     }

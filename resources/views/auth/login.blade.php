@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>تسجيل الدخول - Plantopia</title>
     
     <!-- Bootstrap RTL CSS -->
@@ -100,7 +101,7 @@
             overflow: hidden;
             position: relative;
             z-index: 10;
-            max-width: 900px;
+            max-width: 1200px;
             width: 100%;
         }
 
@@ -200,6 +201,13 @@
             transition: all 0.3s ease;
             background: #f8f9fa;
             position: relative;
+            text-align: right; /* Enforce RTL */
+        }
+
+        /* Ensure placeholder is right aligned */
+        ::placeholder {
+            text-align: right;
+            direction: rtl;
         }
 
         .form-control:focus {
@@ -220,11 +228,22 @@
             top: 50%;
             transform: translateY(-50%);
             color: var(--plantopia-primary);
-            z-index: 5;
+            z-index: 10;
+            cursor: pointer;
+            pointer-events: auto;
         }
 
         .form-control.with-icon {
             padding-right: 50px;
+        }
+
+        /* Ensure input-group positioning */
+        .input-group .input-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 10;
         }
 
         /* Button Styling */
@@ -304,6 +323,37 @@
             color: var(--plantopia-dark);
         }
 
+        /* Field Error Styling */
+        .text-danger {
+            background: rgba(220, 53, 69, 0.1);
+            border: 1px solid rgba(220, 53, 69, 0.3);
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-weight: 500;
+            animation: slideDown 0.3s ease;
+        }
+
+        .text-danger:before {
+            content: '⚠️ ';
+            margin-left: 5px;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-control.is-invalid {
+            border-color: #dc3545 !important;
+            box-shadow: 0 0 0 0.25rem rgba(220, 53, 69, 0.15) !important;
+        }
+
         /* Back to Home */
         .back-home {
             position: absolute;
@@ -329,7 +379,22 @@
             transform: translateY(-2px);
         }
 
-        /* Responsive */
+        /* Password Toggle */
+        .password-toggle {
+            cursor: pointer !important;
+            pointer-events: auto !important;
+            transition: color 0.3s ease;
+            z-index: 15 !important;
+            position: absolute !important;
+            right: 15px !important;
+            top: 50% !important;
+            transform: translateY(-50%) !important;
+        }
+
+        .password-toggle:hover {
+            color: var(--plantopia-secondary) !important;
+        }
+
         @media (max-width: 768px) {
             .login-container {
                 margin: 20px;
@@ -412,45 +477,51 @@
                             </div>
                         @endif
 
-                        <form method="POST" action="{{ route('login') }}">
+                        <!-- Alert Container for AJAX Messages -->
+                        <div id="alertContainer"></div>
+
+                        <form method="POST" action="{{ route('login') }}" id="loginForm">
                             @csrf
                             
                             <!-- Email Field -->
-                            <div class="input-group">
-                                <label for="email" class="form-label">
-                                    <i class="fas fa-envelope me-2"></i>
-                                    البريد الإلكتروني
-                                </label>
-                                <input type="email" 
-                                       name="email" 
-                                       id="email"
-                                       class="form-control with-icon @error('email') is-invalid @enderror" 
-                                       value="{{ old('email') }}" 
-                                       placeholder="أدخل بريدك الإلكتروني"
-                                       required 
-                                       autofocus>
-                                <i class="fas fa-envelope input-icon"></i>
-                                @error('email')
-                                    <div class="invalid-feedback">{{ $message }}</div>
-                                @enderror
+                            <div class="mb-3">
+                                <div id="emailError" class="text-danger small mb-2" style="display: none;"></div>
+                                <div class="input-group">
+                                    <input type="email" 
+                                           name="email" 
+                                           id="email"
+                                           class="form-control with-icon @error('email') is-invalid @enderror" 
+                                           value="{{ old('email') }}" 
+                                           placeholder="البريد الإلكتروني"
+                                           autofocus>
+                                    <i class="fas fa-envelope input-icon"></i>
+                                </div>
+                            </div>
+
+                            <!-- Role Selection -->
+                            <div class="mb-3">
+                                <div id="roleError" class="text-danger small mb-2" style="display: none;"></div>
+                                <div class="input-group">
+                                    <select name="role_redirect" id="role_redirect" class="form-control form-select with-icon @error('role_redirect') is-invalid @enderror">
+                                        <option value="" disabled selected>تسجيل الدخول كـ...</option>
+                                        <option value="user" {{ old('role_redirect') == 'user' ? 'selected' : '' }}>مستخدم (User)</option>
+                                        <option value="admin" {{ old('role_redirect') == 'admin' ? 'selected' : '' }}>مدير (Admin)</option>
+                                    </select>
+                                    <i class="fas fa-user-tag input-icon" style="pointer-events: none;"></i>
+                                </div>
                             </div>
 
                             <!-- Password Field -->
-                            <div class="input-group">
-                                <label for="password" class="form-label">
-                                    <i class="fas fa-lock me-2"></i>
-                                    كلمة المرور
-                                </label>
-                                <input type="password" 
-                                       name="password" 
-                                       id="password"
-                                       class="form-control with-icon @error('password') is-invalid @enderror" 
-                                       placeholder="أدخل كلمة المرور"
-                                       required>
-                                <i class="fas fa-lock input-icon"></i>
-                                @error('password')
-                                    <div class="invalid-feedback">{{ $message }}</div>
-                                @enderror
+                            <div class="mb-3">
+                                <div id="passwordError" class="text-danger small mb-2" style="display: none;"></div>
+                                <div class="input-group">
+                                    <input type="password" 
+                                           name="password" 
+                                           id="password"
+                                           class="form-control with-icon @error('password') is-invalid @enderror" 
+                                           placeholder="كلمة المرور">
+                                    <i class="fas fa-eye input-icon password-toggle" id="togglePassword"></i>
+                                </div>
                             </div>
 
                             <!-- Remember Me -->
@@ -468,9 +539,12 @@
                             </div>
 
                             <!-- Login Button -->
-                            <button type="submit" class="btn btn-primary mb-3">
+                            <button type="submit" class="btn btn-primary mb-3" id="loginBtn">
                                 <i class="fas fa-sign-in-alt me-2"></i>
-                                تسجيل الدخول
+                                <span id="loginBtnText">تسجيل الدخول</span>
+                                <div class="spinner-border spinner-border-sm me-2" role="status" id="loginSpinner" style="display: none;">
+                                    <span class="visually-hidden">Loading...</span>
+                                </div>
                             </button>
                         </form>
 
@@ -504,6 +578,9 @@
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     
+    <!-- Plantopia Auth AJAX -->
+    <script src="{{ asset('js/auth-ajax.js') }}"></script>
+    
     <!-- Custom JS -->
     <script>
         // Add floating animation to form elements
@@ -519,7 +596,165 @@
                     this.parentElement.style.transform = 'translateY(0)';
                 });
             });
+
+            // Password Toggle
+            const togglePassword = document.getElementById('togglePassword');
+            const passwordInput = document.getElementById('password');
+
+            if (togglePassword && passwordInput) {
+                togglePassword.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                    passwordInput.setAttribute('type', type);
+                    
+                    this.classList.toggle('fa-eye');
+                    this.classList.toggle('fa-eye-slash');
+                });
+                
+                // Ensure the toggle is clickable
+                togglePassword.style.pointerEvents = 'auto';
+                togglePassword.style.cursor = 'pointer';
+            }
+
+            // Real-time validation for login form
+            initLoginValidation();
         });
+
+        function initLoginValidation() {
+            const emailInput = document.getElementById('email');
+            const passwordInput = document.getElementById('password');
+            const roleSelect = document.getElementById('role_redirect');
+            const loginForm = document.getElementById('loginForm');
+
+            // Email validation
+            emailInput.addEventListener('blur', function() {
+                validateEmail(this.value);
+            });
+
+            emailInput.addEventListener('input', function() {
+                if (this.value.length > 0) {
+                    clearFieldError('email');
+                }
+            });
+
+            // Password validation
+            passwordInput.addEventListener('blur', function() {
+                validatePassword(this.value);
+            });
+
+            passwordInput.addEventListener('input', function() {
+                if (this.value.length > 0) {
+                    clearFieldError('password');
+                }
+            });
+
+            // Role validation
+            roleSelect.addEventListener('change', function() {
+                if (this.value) {
+                    clearFieldError('role');
+                }
+            });
+
+            // Form submit validation
+            loginForm.addEventListener('submit', function(e) {
+                let isValid = true;
+
+                if (!validateEmail(emailInput.value)) {
+                    isValid = false;
+                }
+
+                if (!validatePassword(passwordInput.value)) {
+                    isValid = false;
+                }
+
+                if (!validateRole(roleSelect.value)) {
+                    isValid = false;
+                }
+
+                if (!isValid) {
+                    e.preventDefault();
+                }
+            });
+        }
+
+        function validateRole(role) {
+            if (!role) {
+                showFieldError('role', 'يجب اختيار نوع الحساب (مستخدم أو مدير)');
+                return false;
+            }
+            
+            clearFieldError('role');
+            return true;
+        }
+
+        function validateEmail(email) {
+            const emailError = document.getElementById('emailError');
+            const emailInput = document.getElementById('email');
+            
+            if (!email) {
+                showFieldError('email', 'البريد الإلكتروني مطلوب');
+                return false;
+            }
+            
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                showFieldError('email', 'يجب إدخال بريد إلكتروني صحيح');
+                return false;
+            }
+            
+            clearFieldError('email');
+            return true;
+        }
+
+        function validatePassword(password) {
+            const passwordError = document.getElementById('passwordError');
+            const passwordInput = document.getElementById('password');
+            
+            if (!password) {
+                showFieldError('password', 'كلمة المرور مطلوبة');
+                return false;
+            }
+            
+            if (password.length < 6) {
+                showFieldError('password', 'كلمة المرور يجب أن تحتوي على 6 أحرف على الأقل');
+                return false;
+            }
+            
+            clearFieldError('password');
+            return true;
+        }
+
+        function showFieldError(field, message) {
+            const errorElement = document.getElementById(field + 'Error');
+            const inputElement = document.getElementById(field) || document.getElementById(field + '_redirect');
+            
+            if (errorElement) {
+                errorElement.textContent = message;
+                errorElement.style.display = 'block';
+            }
+            
+            if (inputElement) {
+                inputElement.classList.add('is-invalid');
+                inputElement.style.borderColor = '#dc3545';
+            }
+        }
+
+        function clearFieldError(field) {
+            const errorElement = document.getElementById(field + 'Error');
+            const inputElement = document.getElementById(field) || document.getElementById(field + '_redirect');
+            
+            if (errorElement) {
+                errorElement.style.display = 'none';
+                errorElement.textContent = '';
+            }
+            
+            if (inputElement) {
+                inputElement.classList.remove('is-invalid');
+                inputElement.style.borderColor = '';
+            }
+        }
     </script>
 </body>
 </html>

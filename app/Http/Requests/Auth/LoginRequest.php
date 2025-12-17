@@ -29,6 +29,20 @@ class LoginRequest extends FormRequest
         return [
             'email' => ['required', 'string', 'email'],
             'password' => ['required', 'string'],
+            'role_redirect' => ['required', 'string', 'in:user,admin'],
+        ];
+    }
+
+    /**
+     * Get custom messages for validator errors.
+     *
+     * @return array<string, string>
+     */
+    public function messages(): array
+    {
+        return [
+            'role_redirect.required' => 'يجب اختيار نوع الحساب (مستخدم أو مدير)',
+            'role_redirect.in' => 'نوع الحساب المختار غير صحيح',
         ];
     }
 
@@ -46,6 +60,28 @@ class LoginRequest extends FormRequest
 
             throw ValidationException::withMessages([
                 'email' => trans('auth.failed'),
+            ]);
+        }
+
+        // التحقق من أن المستخدم لديه الـ role المختار
+        $selectedRole = $this->input('role_redirect');
+        $user = Auth::user();
+
+        if ($selectedRole === 'admin' && !$user->hasRole('admin')) {
+            Auth::logout();
+            RateLimiter::hit($this->throttleKey());
+
+            throw ValidationException::withMessages([
+                'role_redirect' => 'هذا الحساب ليس لديه صلاحيات المدير',
+            ]);
+        }
+
+        if ($selectedRole === 'user' && $user->hasRole('admin') && !$user->hasRole('user')) {
+            Auth::logout();
+            RateLimiter::hit($this->throttleKey());
+
+            throw ValidationException::withMessages([
+                'role_redirect' => 'هذا الحساب مسجل كمدير فقط، اختر "مدير" للدخول',
             ]);
         }
 

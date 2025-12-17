@@ -23,19 +23,37 @@ class AuthenticatedSessionController extends Controller
     /**
      * Handle an incoming authentication request.
      */
-    public function store(LoginRequest $request): RedirectResponse
+    public function store(LoginRequest $request)
     {
         $request->authenticate();
 
         $request->session()->regenerate();
 
-        // إذا كان المستخدم أدمن، حوله للوحة التحكم
-        if (Auth::user()->hasRole('admin')) {
-            return redirect()->route('admin.dashboard');
+        // تحديد وجهة التحويل بناءً على الـ role المختار
+        $selectedRole = $request->input('role_redirect');
+        
+        if ($selectedRole === 'admin') {
+            $redirectUrl = route('admin.dashboard');
+        } else {
+            $redirectUrl = route('home');
         }
 
-        // إذا كان مستخدم عادي، حوله للصفحة الرئيسية
-        return redirect()->route('home');
+        // إذا كان الطلب AJAX، أرجع JSON response
+        if ($request->wantsJson() || $request->ajax()) {
+            return response()->json([
+                'success' => true,
+                'message' => 'تم تسجيل الدخول بنجاح',
+                'redirect' => $redirectUrl,
+                'user' => [
+                    'name' => Auth::user()->name,
+                    'email' => Auth::user()->email,
+                    'role' => $selectedRole
+                ]
+            ]);
+        }
+
+        // إذا كان طلب عادي، أرجع redirect
+        return redirect($redirectUrl);
     }
 
     /**
