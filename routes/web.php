@@ -21,7 +21,7 @@ Route::get('/login', function () {
         }
         return redirect()->route('dashboard');
     }
-    
+
     return view('auth.login');
 })->name('login');
 
@@ -37,7 +37,7 @@ Route::get('/dashboard', function () {
     if (auth()->user()->hasRole('admin')) {
         return redirect()->route('admin.dashboard');
     }
-    
+
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
@@ -47,16 +47,21 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-require __DIR__.'/auth.php';
+require __DIR__ . '/auth.php';
 
 // Admin Routes
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/login', [App\Http\Controllers\Admin\AdminController::class, 'login'])->name('login');
     Route::post('/login', [App\Http\Controllers\Admin\AdminController::class, 'authenticate'])->name('authenticate');
     Route::post('/logout', [App\Http\Controllers\Admin\AdminController::class, 'logout'])->name('logout');
-    
+
     Route::middleware('admin')->group(function () {
         Route::get('/', [App\Http\Controllers\Admin\AdminController::class, 'index'])->name('dashboard');
+
+        // Admin Profile Routes
+        Route::get('/profile', [App\Http\Controllers\Admin\AdminProfileController::class, 'edit'])->name('profile.edit');
+        Route::patch('/profile', [App\Http\Controllers\Admin\AdminProfileController::class, 'update'])->name('profile.update');
+
         Route::resource('users', App\Http\Controllers\Admin\UserController::class);
         Route::resource('roles', App\Http\Controllers\Admin\RoleController::class);
     });
@@ -68,7 +73,7 @@ Route::post('/contact', [ContactController::class, 'sendMail'])->name('contact.s
 
 // Live Data Routes
 Route::get('/live-data', [LiveDataController::class, 'index']);
-Route::get('/api/get-live-data', function() {
+Route::get('/api/get-live-data', function () {
     return response()->json([
         'temperature' => [rand(20, 30), rand(20, 30), rand(20, 30), rand(20, 30), rand(20, 30)],
         'humidity' => [rand(30, 50), rand(30, 50), rand(30, 50), rand(30, 50), rand(30, 50)]
