@@ -354,6 +354,209 @@
             }
         }
 
+        /* How It Works Section */
+        .how-it-works {
+            background: #fff;
+        }
+
+        .step-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            position: relative;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .step-card:hover {
+            border-color: var(--plantopia-primary);
+            transform: translateY(-10px);
+        }
+
+        .step-number {
+            position: absolute;
+            top: -20px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--plantopia-primary), var(--plantopia-accent));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            box-shadow: 0 5px 15px rgba(46, 139, 87, 0.4);
+        }
+
+        .step-icon {
+            font-size: 3rem;
+            color: var(--plantopia-primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .step-card h4 {
+            color: var(--plantopia-dark);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .step-card p {
+            color: #666;
+            margin-bottom: 0;
+        }
+
+        /* Testimonials Section */
+        .testimonials-section {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+
+        .testimonial-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            height: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(46, 139, 87, 0.15);
+        }
+
+        .testimonial-stars {
+            color: #ffc107;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-text {
+            color: #555;
+            font-style: italic;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--plantopia-primary), var(--plantopia-accent));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .author-info h6 {
+            margin-bottom: 0;
+            color: var(--plantopia-dark);
+            font-weight: 600;
+        }
+
+        .author-info span {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--plantopia-dark) 0%, var(--plantopia-primary) 50%, var(--plantopia-secondary) 100%);
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="cta" patternUnits="userSpaceOnUse" width="30" height="30"><circle cx="15" cy="15" r="1.5" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23cta)"/></svg>') repeat;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+            color: white;
+        }
+
+        .cta-content h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .cta-content p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Newsletter Section */
+        .newsletter-section {
+            background: #fff;
+        }
+
+        .newsletter-card {
+            background: linear-gradient(135deg, var(--plantopia-light) 0%, #e8f5e9 100%);
+            border-radius: 25px;
+            padding: 3rem;
+            box-shadow: 0 15px 35px rgba(46, 139, 87, 0.15);
+        }
+
+        .newsletter-card h3 {
+            color: var(--plantopia-dark);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .newsletter-card p {
+            color: #555;
+        }
+
+        .newsletter-form .form-control {
+            border-radius: 50px 0 0 50px;
+            padding: 15px 25px;
+            border: 2px solid var(--plantopia-primary);
+            border-right: none;
+        }
+
+        .newsletter-form .form-control:focus {
+            box-shadow: none;
+            border-color: var(--plantopia-accent);
+        }
+
+        .newsletter-form .btn {
+            border-radius: 0 50px 50px 0;
+            padding: 15px 30px;
+            background: var(--plantopia-primary);
+            border: 2px solid var(--plantopia-primary);
+        }
+
+        .newsletter-form .btn:hover {
+            background: var(--plantopia-dark);
+            border-color: var(--plantopia-dark);
+        }
+
         /* Responsive */
         @media (max-width: 768px) {
             .hero-title {
@@ -374,6 +577,29 @@
 
             .feature-card {
                 margin-bottom: 2rem;
+            }
+
+            .cta-content h2 {
+                font-size: 1.8rem;
+            }
+
+            .newsletter-card {
+                padding: 2rem;
+            }
+
+            .newsletter-form .form-control {
+                border-radius: 50px;
+                border: 2px solid var(--plantopia-primary);
+                margin-bottom: 10px;
+            }
+
+            .newsletter-form .btn {
+                border-radius: 50px;
+                width: 100%;
+            }
+
+            .newsletter-form .input-group {
+                flex-direction: column;
             }
         }
     </style>
@@ -541,6 +767,179 @@
                     <div class="stat-item fade-in">
                         <div class="stat-number">99%</div>
                         <div class="stat-label">رضا العملاء</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works py-5">
+        <div class="container">
+            <div class="text-center mb-5 fade-in">
+                <h2 class="section-title">كيف يعمل Plantopia؟</h2>
+                <p class="section-subtitle">ثلاث خطوات بسيطة للبدء في رحلتك مع النباتات</p>
+            </div>
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="step-card fade-in">
+                        <div class="step-number">1</div>
+                        <div class="step-icon">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <h4>أنشئ حسابك</h4>
+                        <p>سجل مجاناً وأنشئ ملفك الشخصي في دقائق معدودة</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <div class="step-card fade-in">
+                        <div class="step-number">2</div>
+                        <div class="step-icon">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <h4>أضف نباتاتك</h4>
+                        <p>أضف نباتاتك وحدد متطلبات العناية لكل نبتة</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <div class="step-card fade-in">
+                        <div class="step-number">3</div>
+                        <div class="step-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h4>راقب وتابع</h4>
+                        <p>تابع نمو نباتاتك واحصل على تنبيهات ذكية</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section py-5">
+        <div class="container">
+            <div class="text-center mb-5 fade-in">
+                <h2 class="section-title">ماذا يقول عملاؤنا؟</h2>
+                <p class="section-subtitle">آراء حقيقية من مستخدمين سعداء</p>
+            </div>
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="testimonial-card fade-in">
+                        <div class="testimonial-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">"Plantopia غير طريقة اهتمامي بنباتاتي تماماً! التنبيهات الذكية ساعدتني كثيراً في الحفاظ على صحة نباتاتي."</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="author-info">
+                                <h6>أحمد محمد</h6>
+                                <span>مزارع هاوي</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <div class="testimonial-card fade-in">
+                        <div class="testimonial-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">"واجهة سهلة الاستخدام وتقارير مفصلة. أنصح به بشدة لكل من يحب النباتات ويريد الاهتمام بها بشكل احترافي."</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="author-info">
+                                <h6>سارة أحمد</h6>
+                                <span>مصممة حدائق</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <div class="testimonial-card fade-in">
+                        <div class="testimonial-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <p class="testimonial-text">"البيانات المباشرة ممتازة! أستطيع مراقبة درجة الحرارة والرطوبة في أي وقت. خدمة عملاء رائعة أيضاً."</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="author-info">
+                                <h6>محمود علي</h6>
+                                <span>صاحب مشتل</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content text-center fade-in">
+                <h2>ابدأ رحلتك مع Plantopia اليوم!</h2>
+                <p>انضم لآلاف المستخدمين الذين يثقون بنا في العناية بنباتاتهم</p>
+                <div class="cta-buttons">
+                    @guest
+                    <a href="{{ route('register') }}" class="btn btn-custom primary btn-lg">
+                        <i class="fas fa-rocket me-2"></i>
+                        ابدأ مجاناً
+                    </a>
+                    <a href="{{ route('contact') }}" class="btn btn-custom btn-lg">
+                        <i class="fas fa-envelope me-2"></i>
+                        تواصل معنا
+                    </a>
+                    @else
+                    <a href="{{ route('dashboard') }}" class="btn btn-custom primary btn-lg">
+                        <i class="fas fa-leaf me-2"></i>
+                        اذهب لحديقتي
+                    </a>
+                    @endguest
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter-section py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="newsletter-card fade-in">
+                        <div class="row align-items-center">
+                            <div class="col-lg-6 mb-4 mb-lg-0">
+                                <h3><i class="fas fa-envelope-open-text me-2"></i>اشترك في نشرتنا البريدية</h3>
+                                <p class="mb-0">احصل على نصائح أسبوعية للعناية بنباتاتك وآخر الأخبار</p>
+                            </div>
+                            <div class="col-lg-6">
+                                <form action="{{ route('subscribe') }}" method="POST" class="newsletter-form">
+                                    @csrf
+                                    <div class="input-group">
+                                        <input type="email" name="email" class="form-control" placeholder="بريدك الإلكتروني" required>
+                                        <button type="submit" class="btn btn-success">
+                                            <i class="fas fa-paper-plane"></i>
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>

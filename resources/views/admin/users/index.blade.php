@@ -66,9 +66,13 @@
                                     <td>{{ $user->created_at->format('Y-m-d') }}</td>
                                     <td>
                                         @if($user->is_active)
-                                            <span class="badge bg-success">مفعل</span>
+                                            <span class="badge bg-success">
+                                                <i class="fas fa-check-circle me-1"></i>مفعل
+                                            </span>
                                         @else
-                                            <span class="badge bg-warning">غير مفعل</span>
+                                            <span class="badge bg-danger">
+                                                <i class="fas fa-ban me-1"></i>غير مفعل
+                                            </span>
                                         @endif
                                     </td>
                                     <td>

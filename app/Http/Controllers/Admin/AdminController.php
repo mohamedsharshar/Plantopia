@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Models\ContactMessage;
 use Spatie\Permission\Models\Role;
 use Spatie\Permission\Models\Permission;
 
@@ -21,11 +22,14 @@ class AdminController extends Controller
             'admins' => User::role('admin')->count(),
             'roles' => Role::count(),
             'permissions' => Permission::count(),
+            'messages' => ContactMessage::count(),
+            'unread_messages' => ContactMessage::where('is_read', false)->count(),
         ];
 
         $recentUsers = User::latest()->take(5)->get();
+        $recentMessages = ContactMessage::latest()->take(5)->get();
 
-        return view('admin.dashboard', compact('stats', 'recentUsers'));
+        return view('admin.dashboard', compact('stats', 'recentUsers', 'recentMessages'));
     }
 
     public function login()

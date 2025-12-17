@@ -199,11 +199,11 @@
                     <span class="text-muted">{{ $user->updated_at->format('Y-m-d H:i') }}</span>
                 </div>
                 <div class="mb-2">
-                    <strong>حالة التفعيل:</strong>
-                    @if($user->email_verified_at)
+                    <strong>حالة الحساب:</strong>
+                    @if($user->is_active)
                         <span class="badge bg-success">مفعل</span>
                     @else
-                        <span class="badge bg-warning">غير مفعل</span>
+                        <span class="badge bg-danger">غير مفعل</span>
                     @endif
                 </div>
             </div>

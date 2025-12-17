@@ -32,19 +32,20 @@ Route::get('/about', function () {
     return view('about');
 })->name('about');
 
-Route::get('/dashboard', function () {
-    // إذا كان المستخدم أدمن، حوله للوحة التحكم
-    if (auth()->user()->hasRole('admin')) {
-        return redirect()->route('admin.dashboard');
-    }
-
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+Route::get('/dashboard', [App\Http\Controllers\GardenController::class, 'index'])
+    ->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+
+    // Garden (Plants) Routes
+    Route::post('/plants', [App\Http\Controllers\GardenController::class, 'store'])->name('plants.store');
+    Route::get('/plants/{plant}', [App\Http\Controllers\GardenController::class, 'show'])->name('plants.show');
+    Route::put('/plants/{plant}', [App\Http\Controllers\GardenController::class, 'update'])->name('plants.update');
+    Route::delete('/plants/{plant}', [App\Http\Controllers\GardenController::class, 'destroy'])->name('plants.destroy');
+    Route::post('/plants/{plant}/water', [App\Http\Controllers\GardenController::class, 'water'])->name('plants.water');
 });
 
 require __DIR__ . '/auth.php';
@@ -64,6 +65,15 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::resource('users', App\Http\Controllers\Admin\UserController::class);
         Route::resource('roles', App\Http\Controllers\Admin\RoleController::class);
+
+        // Contact Messages Routes
+        Route::get('/messages', [App\Http\Controllers\Admin\ContactMessageController::class, 'index'])->name('messages.index');
+        Route::get('/messages/{message}', [App\Http\Controllers\Admin\ContactMessageController::class, 'show'])->name('messages.show');
+        Route::delete('/messages/{message}', [App\Http\Controllers\Admin\ContactMessageController::class, 'destroy'])->name('messages.destroy');
+        Route::post('/messages/{message}/mark-read', [App\Http\Controllers\Admin\ContactMessageController::class, 'markAsRead'])->name('messages.mark-read');
+        Route::post('/messages/{message}/mark-unread', [App\Http\Controllers\Admin\ContactMessageController::class, 'markAsUnread'])->name('messages.mark-unread');
+        Route::post('/messages/mark-all-read', [App\Http\Controllers\Admin\ContactMessageController::class, 'markAllAsRead'])->name('messages.mark-all-read');
+        Route::get('/api/messages/unread-count', [App\Http\Controllers\Admin\ContactMessageController::class, 'unreadCount'])->name('messages.unread-count');
     });
 });
 

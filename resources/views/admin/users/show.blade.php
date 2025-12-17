@@ -42,15 +42,15 @@
                         <h5>{{ $user->created_at->format('Y-m-d H:i') }}</h5>
                     </div>
                     <div class="col-md-6 mb-4">
-                        <label class="text-muted small d-block">حالة التفعيل</label>
-                        @if($user->email_verified_at)
+                        <label class="text-muted small d-block">حالة الحساب</label>
+                        @if($user->is_active)
                             <span class="badge bg-success fs-6">
                                 <i class="fas fa-check-circle me-1"></i>
-                                مفعل - {{ $user->email_verified_at->format('Y-m-d') }}
+                                مفعل
                             </span>
                         @else
-                            <span class="badge bg-warning fs-6">
-                                <i class="fas fa-clock me-1"></i>
+                            <span class="badge bg-danger fs-6">
+                                <i class="fas fa-ban me-1"></i>
                                 غير مفعل
                             </span>
                         @endif

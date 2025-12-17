@@ -50,6 +50,31 @@
     </div>
 </div>
 
+<!-- Messages Stats -->
+<div class="row mb-4">
+    <div class="col-md-6 mb-3">
+        <div class="stats-card" style="background: linear-gradient(135deg, #17a2b8, #138496);">
+            <div class="icon">
+                <i class="fas fa-envelope"></i>
+            </div>
+            <div class="number">{{ $stats['messages'] }}</div>
+            <div class="label">إجمالي الرسائل</div>
+        </div>
+    </div>
+    
+    <div class="col-md-6 mb-3">
+        <a href="{{ route('admin.messages.index') }}" class="text-decoration-none">
+            <div class="stats-card" style="background: linear-gradient(135deg, #ffc107, #e0a800);">
+                <div class="icon">
+                    <i class="fas fa-envelope-open"></i>
+                </div>
+                <div class="number">{{ $stats['unread_messages'] }}</div>
+                <div class="label">رسائل غير مقروءة</div>
+            </div>
+        </a>
+    </div>
+</div>
+
 <!-- Welcome Message -->
 <div class="row mb-4">
     <div class="col-12">
@@ -224,6 +249,66 @@
                         راقب نشاط المستخدمين بسهولة
                     </div>
                 </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Messages -->
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">
+                    <i class="fas fa-envelope me-2"></i>
+                    آخر الرسائل
+                </h5>
+                <a href="{{ route('admin.messages.index') }}" class="btn btn-sm btn-light">
+                    عرض الكل <i class="fas fa-arrow-left ms-1"></i>
+                </a>
+            </div>
+            <div class="card-body">
+                @if($recentMessages->count() > 0)
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>الحالة</th>
+                                    <th>الاسم</th>
+                                    <th>الموضوع</th>
+                                    <th>التاريخ</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach($recentMessages as $message)
+                                <tr class="{{ !$message->is_read ? 'table-warning' : '' }}">
+                                    <td>
+                                        @if(!$message->is_read)
+                                        <span class="badge bg-danger">جديد</span>
+                                        @else
+                                        <span class="badge bg-success">مقروء</span>
+                                        @endif
+                                    </td>
+                                    <td>{{ $message->name }}</td>
+                                    <td>{{ Str::limit($message->subject, 30) }}</td>
+                                    <td><small>{{ $message->created_at->diffForHumans() }}</small></td>
+                                    <td>
+                                        <a href="{{ route('admin.messages.show', $message) }}" class="btn btn-sm btn-outline-primary">
+                                            <i class="fas fa-eye"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                @else
+                    <div class="text-center py-4">
+                        <div style="font-size: 3rem; color: #ddd;">📭</div>
+                        <p class="text-muted mb-0">لا توجد رسائل بعد</p>
+                    </div>
+                @endif
             </div>
         </div>
     </div>

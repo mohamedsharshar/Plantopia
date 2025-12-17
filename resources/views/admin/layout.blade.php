@@ -444,6 +444,7 @@
 </head>
 
 <body>
+    @php $unreadMessages = \App\Models\ContactMessage::where('is_read', false)->count(); @endphp
     <!-- Sidebar -->
     <aside class="sidebar" id="sidebar">
         <div class="sidebar-header">
@@ -491,6 +492,17 @@
                 <span>الأدوار والصلاحيات</span>
             </a>
 
+            <div class="nav-section">التواصل</div>
+
+            <a class="nav-link {{ request()->routeIs('admin.messages.*') ? 'active' : '' }}"
+                href="{{ route('admin.messages.index') }}">
+                <i class="fas fa-envelope"></i>
+                <span>الرسائل</span>
+                @if($unreadMessages > 0)
+                <span class="nav-badge bg-danger">{{ $unreadMessages }}</span>
+                @endif
+            </a>
+
             <div class="nav-section">إجراءات سريعة</div>
 
             <a class="nav-link" href="{{ route('admin.users.create') }}">
@@ -534,9 +546,14 @@
                 <a href="{{ url('/') }}" target="_blank" class="header-btn" title="زيارة الموقع">
                     <i class="fas fa-external-link-alt"></i>
                 </a>
-                <button class="header-btn" title="الإشعارات">
+                <a href="{{ route('admin.messages.index') }}" class="header-btn position-relative" title="الرسائل">
                     <i class="fas fa-bell"></i>
-                </button>
+                    @if($unreadMessages > 0)
+                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size: 0.6rem;">
+                        {{ $unreadMessages > 99 ? '99+' : $unreadMessages }}
+                    </span>
+                    @endif
+                </a>
                 <a href="{{ route('admin.profile.edit') }}" class="header-btn" title="الإعدادات">
                     <i class="fas fa-cog"></i>
                 </a>
