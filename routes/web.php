@@ -74,6 +74,11 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('/messages/{message}/mark-unread', [App\Http\Controllers\Admin\ContactMessageController::class, 'markAsUnread'])->name('messages.mark-unread');
         Route::post('/messages/mark-all-read', [App\Http\Controllers\Admin\ContactMessageController::class, 'markAllAsRead'])->name('messages.mark-all-read');
         Route::get('/api/messages/unread-count', [App\Http\Controllers\Admin\ContactMessageController::class, 'unreadCount'])->name('messages.unread-count');
+
+        // Subscribers Routes
+        Route::get('/subscribers', [App\Http\Controllers\Admin\SubscriberController::class, 'index'])->name('subscribers.index');
+        Route::delete('/subscribers/{subscriber}', [App\Http\Controllers\Admin\SubscriberController::class, 'destroy'])->name('subscribers.destroy');
+        Route::get('/subscribers/export', [App\Http\Controllers\Admin\SubscriberController::class, 'export'])->name('subscribers.export');
     });
 });
 

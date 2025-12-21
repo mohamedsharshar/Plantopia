@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Plantopia - عالم النباتات</title>
-    <link rel="icon" href="./images/leaf.png">
+    <link rel="icon" href="{{ asset('images/leaf.png') }}">
 
     <!-- Bootstrap RTL CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
@@ -930,7 +930,13 @@
                                 <p class="mb-0">احصل على نصائح أسبوعية للعناية بنباتاتك وآخر الأخبار</p>
                             </div>
                             <div class="col-lg-6">
-                                <form action="{{ route('subscribe') }}" method="POST" class="newsletter-form">
+                                @if(session('success'))
+                                    <div class="alert alert-success">{{ session('success') }}</div>
+                                @endif
+                                @if(session('error'))
+                                    <div class="alert alert-danger">{{ session('error') }}</div>
+                                @endif
+                                <form action="{{ route('subscribe') }}" method="POST" class="newsletter-form" id="subscribeForm">
                                     @csrf
                                     <div class="input-group">
                                         <input type="email" name="email" class="form-control" placeholder="بريدك الإلكتروني" required>
@@ -938,6 +944,7 @@
                                             <i class="fas fa-paper-plane"></i>
                                         </button>
                                     </div>
+                                    <div id="subscribeMessage" class="mt-2"></div>
                                 </form>
                             </div>
                         </div>
@@ -946,6 +953,33 @@
             </div>
         </div>
     </section>
+
+    <script>
+    document.getElementById('subscribeForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const form = this;
+        const formData = new FormData(form);
+        const msgDiv = document.getElementById('subscribeMessage');
+        
+        try {
+            const res = await fetch(form.action, {
+                method: 'POST',
+                body: formData,
+                headers: { 'Accept': 'application/json' }
+            });
+            const data = await res.json();
+            
+            if (data.success) {
+                msgDiv.innerHTML = '<div class="alert alert-success py-2">' + data.message + '</div>';
+                form.reset();
+            } else {
+                msgDiv.innerHTML = '<div class="alert alert-danger py-2">' + data.message + '</div>';
+            }
+        } catch (e) {
+            msgDiv.innerHTML = '<div class="alert alert-danger py-2">حدث خطأ، حاول مرة أخرى</div>';
+        }
+    });
+    </script>
 
     <!-- Footer -->
     <footer class="footer">

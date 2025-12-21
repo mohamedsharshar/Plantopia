@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Plantopia Admin')</title>
-    <link rel="icon" href="./images/leaf.png">
+    <link rel="icon" href="{{ asset('images/leaf.png') }}">
 
     <!-- Bootstrap RTL CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
@@ -502,6 +502,13 @@
                 @if($unreadMessages > 0)
                 <span class="nav-badge bg-danger">{{ $unreadMessages }}</span>
                 @endif
+            </a>
+
+            <a class="nav-link {{ request()->routeIs('admin.subscribers.*') ? 'active' : '' }}"
+                href="{{ route('admin.subscribers.index') }}">
+                <i class="fas fa-users"></i>
+                <span>المشتركين</span>
+                <span class="nav-badge">{{ \App\Models\Subscriber::count() }}</span>
             </a>
 
             <div class="nav-section">إجراءات سريعة</div>
