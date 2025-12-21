@@ -90,6 +90,13 @@ Route::get('/api/get-live-data', function () {
     ]);
 });
 
+// Sensor API Routes (ESP8266)
+Route::prefix('api/sensor')->group(function () {
+    Route::get('/data', [App\Http\Controllers\SensorController::class, 'getData']);
+    Route::post('/pump/on', [App\Http\Controllers\SensorController::class, 'pumpOn']);
+    Route::post('/pump/off', [App\Http\Controllers\SensorController::class, 'pumpOff']);
+});
+
 // Other Routes
 Route::post('/subscribe', [SubscriptionController::class, 'subscribe'])->name('subscribe');
 Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');

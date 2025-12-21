@@ -16,6 +16,12 @@
                     <a class="nav-link {{ request()->is('live-data') ? 'active' : '' }}"
                         href="{{ url('/live-data') }}">البيانات المباشرة</a>
                 </li>
+                @auth
+                <li class="nav-item">
+                    <a class="nav-link {{ request()->routeIs('garden') ? 'active' : '' }}"
+                        href="{{ route('garden') }}">حديقتي</a>
+                </li>
+                @endauth
                 <li class="nav-item">
                     <a class="nav-link {{ request()->routeIs('about') ? 'active' : '' }}" href="{{ route('about') }}">من
                         نحن</a>
