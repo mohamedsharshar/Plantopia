@@ -446,7 +446,7 @@
             e.preventDefault();
             const formData = new FormData(this);
             try {
-                const response = await fetch('{{ route("plants.store") }}', {
+                const response = await fetch('{{ route("garden.store") }}', {
                     method: 'POST',
                     headers: { 'X-CSRF-TOKEN': csrfToken },
                     body: formData
@@ -467,7 +467,7 @@
         // Water Plant
         async function waterPlant(id) {
             try {
-                const response = await fetch(`/plants/${id}/water`, {
+                const response = await fetch(`/garden/${id}/water`, {
                     method: 'POST',
                     headers: { 'X-CSRF-TOKEN': csrfToken, 'Content-Type': 'application/json' }
                 });
@@ -484,7 +484,7 @@
         // Edit Plant
         async function editPlant(id) {
             try {
-                const response = await fetch(`/plants/${id}`);
+                const response = await fetch(`/garden/${id}`);
                 const data = await response.json();
                 if (data.success) {
                     const plant = data.plant;
@@ -510,7 +510,7 @@
             const id = document.getElementById('edit_plant_id').value;
             formData.append('_method', 'PUT');
             try {
-                const response = await fetch(`/plants/${id}`, {
+                const response = await fetch(`/garden/${id}`, {
                     method: 'POST',
                     headers: { 'X-CSRF-TOKEN': csrfToken },
                     body: formData
@@ -532,7 +532,7 @@
         async function deletePlant(id, name) {
             if (!confirm(`هل أنت متأكد من حذف "${name}"؟`)) return;
             try {
-                const response = await fetch(`/plants/${id}`, {
+                const response = await fetch(`/garden/${id}`, {
                     method: 'DELETE',
                     headers: { 'X-CSRF-TOKEN': csrfToken, 'Content-Type': 'application/json' }
                 });

@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Plantopia - عالم النباتات</title>
+    <link rel="icon" href="./images/leaf.png">
 
     <!-- Bootstrap RTL CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
@@ -629,7 +630,7 @@
                                         لوحة التحكم
                                     </a>
                                 @endif
-                                <a href="{{ route('dashboard') }}" class="btn btn-custom">
+                                <a href="{{ route('garden') }}" class="btn btn-custom">
                                     <i class="fas fa-leaf me-2"></i>
                                     حديقتي
                                 </a>
@@ -907,7 +908,7 @@
                         تواصل معنا
                     </a>
                     @else
-                    <a href="{{ route('dashboard') }}" class="btn btn-custom primary btn-lg">
+                    <a href="{{ route('garden') }}" class="btn btn-custom primary btn-lg">
                         <i class="fas fa-leaf me-2"></i>
                         اذهب لحديقتي
                     </a>

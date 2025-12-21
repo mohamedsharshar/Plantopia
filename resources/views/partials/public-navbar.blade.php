@@ -40,7 +40,7 @@
                                         <i class="fas fa-tachometer-alt me-2"></i>لوحة التحكم
                                     </a></li>
                             @endif
-                            <li><a class="dropdown-item" href="{{ route('dashboard') }}">
+                            <li><a class="dropdown-item" href="{{ route('garden') }}">
                                     <i class="fas fa-leaf me-2"></i>حديقتي
                                 </a></li>
                             <li><a class="dropdown-item" href="{{ route('profile.edit') }}">

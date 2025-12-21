@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>اتصل بنا - Plantopia</title>
+    <link rel="icon" href="./images/leaf.png">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <!-- Bootstrap RTL CSS -->
@@ -437,7 +438,7 @@
                                             <i class="fas fa-tachometer-alt me-2"></i>لوحة التحكم
                                         </a></li>
                                 @endif
-                                <li><a class="dropdown-item" href="{{ route('dashboard') }}">
+                                <li><a class="dropdown-item" href="{{ route('garden') }}">
                                         <i class="fas fa-leaf me-2"></i>حديقتي
                                     </a></li>
                                 <li><a class="dropdown-item" href="{{ route('profile.edit') }}">

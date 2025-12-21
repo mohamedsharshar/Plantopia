@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>سياسة الخصوصية - Plantopia</title>
+    <link rel="icon" href="./images/leaf.png">
     
     <!-- Bootstrap RTL CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
@@ -279,7 +280,7 @@
                                         <i class="fas fa-tachometer-alt me-2"></i>لوحة التحكم
                                     </a></li>
                                 @endif
-                                <li><a class="dropdown-item" href="{{ route('dashboard') }}">
+                                <li><a class="dropdown-item" href="{{ route('garden') }}">
                                     <i class="fas fa-leaf me-2"></i>حديقتي
                                 </a></li>
                                 <li><a class="dropdown-item" href="{{ route('profile.edit') }}">

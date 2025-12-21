@@ -4,7 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Profile</title>
+    <title>Profile - Plantopia</title>
+    <link rel="icon" href="./images/leaf.png">
     <!-- Bootstrap CSS -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
@@ -197,7 +198,7 @@
                 <div class="collapse navbar-collapse" id="navbarNav">
                     <ul class="navbar-nav d-flex w-100 align-items-center">
                         <li class="nav-item">
-                            <a class="nav-link" href="{{ route('dashboard') }}">Home</a>
+                            <a class="nav-link" href="{{ route('garden') }}">Home</a>
                         </li>
                         <li class="nav-item ms-auto">
                             <div class="dropdown">

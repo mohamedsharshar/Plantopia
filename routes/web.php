@@ -19,7 +19,7 @@ Route::get('/login', function () {
         if (auth()->user()->hasRole('admin')) {
             return redirect()->route('admin.dashboard');
         }
-        return redirect()->route('dashboard');
+        return redirect()->route('garden');
     }
 
     return view('auth.login');
@@ -32,20 +32,20 @@ Route::get('/about', function () {
     return view('about');
 })->name('about');
 
-Route::get('/dashboard', [App\Http\Controllers\GardenController::class, 'index'])
-    ->middleware(['auth', 'verified'])->name('dashboard');
+Route::get('/garden', [App\Http\Controllers\GardenController::class, 'index'])
+    ->middleware(['auth', 'verified'])->name('garden');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
-    // Garden (Plants) Routes
-    Route::post('/plants', [App\Http\Controllers\GardenController::class, 'store'])->name('plants.store');
-    Route::get('/plants/{plant}', [App\Http\Controllers\GardenController::class, 'show'])->name('plants.show');
-    Route::put('/plants/{plant}', [App\Http\Controllers\GardenController::class, 'update'])->name('plants.update');
-    Route::delete('/plants/{plant}', [App\Http\Controllers\GardenController::class, 'destroy'])->name('plants.destroy');
-    Route::post('/plants/{plant}/water', [App\Http\Controllers\GardenController::class, 'water'])->name('plants.water');
+    // Garden Routes - حديقتي
+    Route::post('/garden', [App\Http\Controllers\GardenController::class, 'store'])->name('garden.store');
+    Route::get('/garden/{plant}', [App\Http\Controllers\GardenController::class, 'show'])->name('garden.show');
+    Route::put('/garden/{plant}', [App\Http\Controllers\GardenController::class, 'update'])->name('garden.update');
+    Route::delete('/garden/{plant}', [App\Http\Controllers\GardenController::class, 'destroy'])->name('garden.destroy');
+    Route::post('/garden/{plant}/water', [App\Http\Controllers\GardenController::class, 'water'])->name('garden.water');
 });
 
 require __DIR__ . '/auth.php';
