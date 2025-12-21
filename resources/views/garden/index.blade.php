@@ -76,7 +76,8 @@
         .action-btn:hover { transform: scale(1.1); }
         .action-btn.water { background: #dbeafe; color: #2563eb; }
         .action-btn.stop-water { background: #fee2e2; color: #dc2626; }
-        .action-btn.edit { background: #fef3c7; color: #d97706; }
+        .action-btn.auto { background: #fef3c7; color: #d97706; }
+        .action-btn.edit { background: #e0e7ff; color: #4f46e5; }
         .action-btn.delete { background: #fecaca; color: #b91c1c; }
         
         /* Add Plant Card */
@@ -250,6 +251,7 @@
                                 <div class="plant-actions">
                                     <button class="action-btn water" title="تشغيل السقي" onclick="startWatering({{ $plant->id }})"><i class="fas fa-tint"></i></button>
                                     <button class="action-btn stop-water" title="إيقاف السقي" onclick="stopWatering()"><i class="fas fa-stop"></i></button>
+                                    <button class="action-btn auto" title="وضع تلقائي" onclick="setAutoMode()"><i class="fas fa-robot"></i></button>
                                     <button class="action-btn edit" title="تعديل" onclick="editPlant({{ $plant->id }})"><i class="fas fa-edit"></i></button>
                                     <button class="action-btn delete" title="حذف" onclick="deletePlant({{ $plant->id }}, '{{ $plant->name }}')"><i class="fas fa-trash"></i></button>
                                 </div>
@@ -340,6 +342,7 @@
                         <div class="d-flex gap-1">
                             <button class="btn btn-sm btn-primary" onclick="startWatering({{ $plant->id }})" title="سقي"><i class="fas fa-tint"></i></button>
                             <button class="btn btn-sm btn-danger" onclick="stopWatering()" title="إيقاف"><i class="fas fa-stop"></i></button>
+                            <button class="btn btn-sm btn-warning" onclick="setAutoMode()" title="تلقائي"><i class="fas fa-robot"></i></button>
                         </div>
                     </div>
                     @empty

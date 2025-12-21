@@ -83,7 +83,7 @@ void loop() {
     autoPumpControl();
   }
   
-  delay(1000);
+  delay(500); // نص ثانية بس عشان يكون أسرع
 }
 
 void readSensors() {
