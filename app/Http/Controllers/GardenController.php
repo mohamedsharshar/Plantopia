@@ -24,31 +24,44 @@ class GardenController extends Controller
 
     public function store(Request $request)
     {
-        $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'type' => 'nullable|string|max:255',
-            'location' => 'nullable|string|max:255',
-            'description' => 'nullable|string|max:1000',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
-            'planted_at' => 'nullable|date',
-            'watering_frequency' => 'nullable|integer|min:1|max:30',
-            'health_status' => 'nullable|in:excellent,good,fair,poor',
-            'notes' => 'nullable|string|max:1000',
-        ]);
+        try {
+            $validated = $request->validate([
+                'name' => 'required|string|max:255',
+                'type' => 'nullable|string|max:255',
+                'location' => 'nullable|string|max:255',
+                'description' => 'nullable|string|max:1000',
+                'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+                'planted_at' => 'nullable|date',
+                'watering_frequency' => 'nullable|integer|min:1|max:30',
+                'health_status' => 'nullable|in:excellent,good,fair,poor',
+                'notes' => 'nullable|string|max:1000',
+            ]);
 
-        $validated['user_id'] = auth()->id();
-        $validated['last_watered_at'] = now();
+            $validated['user_id'] = auth()->id();
+            $validated['last_watered_at'] = now();
 
-        if ($request->hasFile('image')) {
-            $validated['image'] = $request->file('image')->store('plants', 'public');
+            if ($request->hasFile('image')) {
+                $validated['image'] = $request->file('image')->store('plants', 'public');
+            }
+
+            Plant::create($validated);
+
+            return response()->json([
+                'success' => true,
+                'message' => 'تم إضافة النبتة بنجاح!'
+            ]);
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'خطأ في البيانات',
+                'errors' => $e->errors()
+            ], 422);
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'حدث خطأ: ' . $e->getMessage()
+            ], 500);
         }
-
-        Plant::create($validated);
-
-        return response()->json([
-            'success' => true,
-            'message' => 'تم إضافة النبتة بنجاح!'
-        ]);
     }
 
     public function update(Request $request, Plant $plant)

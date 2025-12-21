@@ -612,27 +612,41 @@
             try {
                 const res = await fetch('/garden', {
                     method: 'POST',
-                    headers: { 'X-CSRF-TOKEN': csrfToken },
+                    headers: { 
+                        'X-CSRF-TOKEN': csrfToken,
+                        'Accept': 'application/json'
+                    },
                     body: formData
                 });
+                
                 const data = await res.json();
                 
-                if (data.success) {
+                if (res.ok && data.success) {
                     showAlert('success', data.message);
                     bootstrap.Modal.getInstance(document.getElementById('addPlantModal')).hide();
+                    this.reset();
                     setTimeout(() => location.reload(), 1000);
                 } else {
-                    showAlert('danger', data.message || 'حدث خطأ');
+                    // عرض أخطاء الـ validation
+                    if (data.errors) {
+                        const errorMessages = Object.values(data.errors).flat().join('<br>');
+                        showAlert('danger', errorMessages);
+                    } else {
+                        showAlert('danger', data.message || 'حدث خطأ في إضافة النبتة');
+                    }
                 }
             } catch (e) {
-                showAlert('danger', 'فشل إضافة النبتة');
+                console.error('Error:', e);
+                showAlert('danger', 'فشل إضافة النبتة - تأكد من الاتصال');
             }
         });
 
         // Edit Plant
         async function editPlant(id) {
             try {
-                const res = await fetch(`/garden/${id}`);
+                const res = await fetch(`/garden/${id}`, {
+                    headers: { 'Accept': 'application/json' }
+                });
                 const data = await res.json();
                 
                 if (data.success) {
@@ -657,27 +671,35 @@
             e.preventDefault();
             const id = document.getElementById('editPlantId').value;
             const formData = new FormData(this);
+            formData.append('_method', 'PUT');
             
             try {
                 const res = await fetch(`/garden/${id}`, {
                     method: 'POST',
-                    headers: { 'X-CSRF-TOKEN': csrfToken },
+                    headers: { 
+                        'X-CSRF-TOKEN': csrfToken,
+                        'Accept': 'application/json'
+                    },
                     body: formData
                 });
                 const data = await res.json();
                 
-                if (data.success) {
+                if (res.ok && data.success) {
                     showAlert('success', data.message);
                     bootstrap.Modal.getInstance(document.getElementById('editPlantModal')).hide();
                     setTimeout(() => location.reload(), 1000);
                 } else {
-                    showAlert('danger', data.message || 'حدث خطأ');
+                    if (data.errors) {
+                        const errorMessages = Object.values(data.errors).flat().join('<br>');
+                        showAlert('danger', errorMessages);
+                    } else {
+                        showAlert('danger', data.message || 'حدث خطأ');
+                    }
                 }
             } catch (e) {
                 showAlert('danger', 'فشل تحديث النبتة');
             }
         });
-
         // Delete Plant
         async function deletePlant(id, name) {
             if (!confirm(`هل أنت متأكد من حذف "${name}"؟`)) return;
