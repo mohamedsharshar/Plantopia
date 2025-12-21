@@ -75,8 +75,9 @@
         .action-btn { width: 36px; height: 36px; border-radius: 0.5rem; border: none; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; justify-content: center; }
         .action-btn:hover { transform: scale(1.1); }
         .action-btn.water { background: #dbeafe; color: #2563eb; }
+        .action-btn.stop-water { background: #fee2e2; color: #dc2626; }
         .action-btn.edit { background: #fef3c7; color: #d97706; }
-        .action-btn.delete { background: #fee2e2; color: #dc2626; }
+        .action-btn.delete { background: #fecaca; color: #b91c1c; }
         
         /* Add Plant Card */
         .add-plant-card { background: white; border: 2px dashed #d1d5db; border-radius: 1.25rem; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 280px; cursor: pointer; transition: all 0.3s; }
@@ -247,7 +248,8 @@
                                     <small class="text-muted d-block mt-1">{{ $plant->type }}</small>
                                 @endif
                                 <div class="plant-actions">
-                                    <button class="action-btn water" title="سقي" onclick="waterPlant({{ $plant->id }})"><i class="fas fa-tint"></i></button>
+                                    <button class="action-btn water" title="تشغيل السقي" onclick="startWatering({{ $plant->id }})"><i class="fas fa-tint"></i></button>
+                                    <button class="action-btn stop-water" title="إيقاف السقي" onclick="stopWatering()"><i class="fas fa-stop"></i></button>
                                     <button class="action-btn edit" title="تعديل" onclick="editPlant({{ $plant->id }})"><i class="fas fa-edit"></i></button>
                                     <button class="action-btn delete" title="حذف" onclick="deletePlant({{ $plant->id }}, '{{ $plant->name }}')"><i class="fas fa-trash"></i></button>
                                 </div>
@@ -304,10 +306,14 @@
                     
                     <div class="pump-control mt-3">
                         <div class="pump-status">💧 المضخة: <span id="pumpStatus">--</span></div>
+                        <div class="pump-mode mb-2"><small>الوضع: <span id="pumpMode" class="fw-bold">--</span></small></div>
                         <div class="pump-btns">
                             <button class="pump-btn on" onclick="controlPump('on')"><i class="fas fa-play me-1"></i>تشغيل</button>
                             <button class="pump-btn off" onclick="controlPump('off')"><i class="fas fa-stop me-1"></i>إيقاف</button>
                         </div>
+                        <button class="btn btn-outline-warning btn-sm w-100 mt-2" onclick="setAutoMode()">
+                            <i class="fas fa-robot me-1"></i>الوضع التلقائي
+                        </button>
                     </div>
                     
                     <div class="text-center mt-3">
@@ -331,7 +337,10 @@
                             <strong>{{ $plant->name }}</strong>
                             <small class="text-danger d-block">تحتاج ري!</small>
                         </div>
-                        <button class="btn btn-sm btn-primary" onclick="waterPlant({{ $plant->id }})"><i class="fas fa-tint"></i></button>
+                        <div class="d-flex gap-1">
+                            <button class="btn btn-sm btn-primary" onclick="startWatering({{ $plant->id }})" title="سقي"><i class="fas fa-tint"></i></button>
+                            <button class="btn btn-sm btn-danger" onclick="stopWatering()" title="إيقاف"><i class="fas fa-stop"></i></button>
+                        </div>
                     </div>
                     @empty
                     <div class="text-center py-3">
@@ -539,6 +548,16 @@
             document.getElementById('liveHumidity').textContent = data.humidity.toFixed(0) + '%';
             document.getElementById('liveSoil').textContent = data.soilMoisture + '%';
             document.getElementById('pumpStatus').textContent = data.pumpStatus ? 'تعمل 💧' : 'متوقفة';
+            
+            // Pump Mode
+            const modeEl = document.getElementById('pumpMode');
+            if (data.manualMode) {
+                modeEl.textContent = 'يدوي ✋';
+                modeEl.className = 'fw-bold text-warning';
+            } else {
+                modeEl.textContent = 'تلقائي 🤖';
+                modeEl.className = 'fw-bold text-success';
+            }
 
             // Temp Status
             const ts = document.getElementById('tempStatus');
@@ -587,7 +606,7 @@
                     headers: { 'X-CSRF-TOKEN': csrfToken }
                 });
                 fetchSensorData();
-                showAlert('success', action === 'on' ? 'تم تشغيل المضخة 💧' : 'تم إيقاف المضخة');
+                showAlert('success', action === 'on' ? 'تم تشغيل المضخة 💧 (وضع يدوي)' : 'تم إيقاف المضخة (وضع يدوي)');
             } catch (e) {
                 showAlert('danger', 'فشل التحكم في المضخة');
             }
@@ -722,23 +741,56 @@
             }
         }
 
-        // Water Plant
-        async function waterPlant(id) {
+        // Start Watering - تشغيل البمب وتسجيل السقي
+        async function startWatering(plantId) {
             try {
-                const res = await fetch(`/garden/${id}/water`, {
+                // تشغيل البمب
+                await fetch('/api/sensor/pump/on', {
+                    method: 'POST',
+                    headers: { 'X-CSRF-TOKEN': csrfToken }
+                });
+                
+                // تسجيل السقي في قاعدة البيانات
+                const res = await fetch(`/garden/${plantId}/water`, {
                     method: 'POST',
                     headers: { 'X-CSRF-TOKEN': csrfToken }
                 });
                 const data = await res.json();
                 
-                if (data.success) {
-                    showAlert('success', data.message);
-                    setTimeout(() => location.reload(), 1500);
-                } else {
-                    showAlert('danger', data.message || 'حدث خطأ');
-                }
+                showAlert('success', '💧 جاري سقي النبتة... اضغط إيقاف عند الانتهاء');
+                fetchSensorData(); // تحديث حالة البمب
             } catch (e) {
-                showAlert('danger', 'فشل تسجيل الري');
+                showAlert('danger', 'فشل تشغيل المضخة');
+            }
+        }
+
+        // Stop Watering - إيقاف البمب
+        async function stopWatering() {
+            try {
+                await fetch('/api/sensor/pump/off', {
+                    method: 'POST',
+                    headers: { 'X-CSRF-TOKEN': csrfToken }
+                });
+                
+                showAlert('success', '✅ تم إيقاف السقي');
+                fetchSensorData();
+            } catch (e) {
+                showAlert('danger', 'فشل إيقاف المضخة');
+            }
+        }
+
+        // Set Auto Mode - الوضع التلقائي
+        async function setAutoMode() {
+            try {
+                await fetch('/api/sensor/mode/auto', {
+                    method: 'POST',
+                    headers: { 'X-CSRF-TOKEN': csrfToken }
+                });
+                
+                showAlert('success', '🤖 تم تفعيل الوضع التلقائي - البمب هتشتغل تلقائياً بناءً على رطوبة التربة');
+                fetchSensorData();
+            } catch (e) {
+                showAlert('danger', 'فشل تفعيل الوضع التلقائي');
             }
         }
 

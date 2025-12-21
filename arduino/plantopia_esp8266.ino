@@ -30,9 +30,8 @@ int moisturePercent = 0;
 bool pumpStatus = false;
 
 // متغير للتحكم في الوضع (تلقائي أو يدوي)
+// لما تشغل أو توقف البمب يدوي، هيفضل على حالته لحد ما تغيره
 bool manualMode = false;
-unsigned long manualModeStartTime = 0;
-const unsigned long MANUAL_MODE_DURATION = 60000; // 60 ثانية ثم يرجع للوضع التلقائي
 
 void setup() {
   Serial.begin(115200);
@@ -68,7 +67,6 @@ void setup() {
   server.on("/pump/on", handlePumpOn);
   server.on("/pump/off", handlePumpOff);
   server.on("/mode/auto", handleAutoMode);
-  server.on("/mode/manual", handleManualMode);
   
   server.begin();
   Serial.println("HTTP Server Started!");
@@ -79,12 +77,6 @@ void loop() {
   
   // قراءة الحساسات
   readSensors();
-  
-  // التحقق من انتهاء وقت الوضع اليدوي
-  if (manualMode && (millis() - manualModeStartTime > MANUAL_MODE_DURATION)) {
-    manualMode = false;
-    Serial.println(">>> Manual mode expired, switching to AUTO mode");
-  }
   
   // التحكم التلقائي في المضخة (فقط لو مش في الوضع اليدوي)
   if (!manualMode) {
@@ -181,20 +173,19 @@ void handleData() {
   server.send(200, "application/json", json);
 }
 
-// تشغيل المضخة يدوياً
+// تشغيل المضخة يدوياً - هتفضل شغالة لحد ما توقفها
 void handlePumpOn() {
   server.sendHeader("Access-Control-Allow-Origin", "*");
   
-  // تفعيل الوضع اليدوي
+  // تفعيل الوضع اليدوي (بدون timeout)
   manualMode = true;
-  manualModeStartTime = millis();
   
   // تشغيل البمب
   digitalWrite(PUMP_PIN, LOW);
   pumpStatus = true;
   
   server.send(200, "application/json", "{\"success\":true,\"pump\":\"on\",\"mode\":\"manual\"}");
-  Serial.println(">>> MANUAL: PUMP ON");
+  Serial.println(">>> MANUAL: PUMP ON (will stay on until you turn it off)");
 }
 
 // إيقاف المضخة يدوياً
@@ -203,7 +194,6 @@ void handlePumpOff() {
   
   // تفعيل الوضع اليدوي
   manualMode = true;
-  manualModeStartTime = millis();
   
   // إيقاف البمب
   digitalWrite(PUMP_PIN, HIGH);
@@ -221,15 +211,4 @@ void handleAutoMode() {
   
   server.send(200, "application/json", "{\"success\":true,\"mode\":\"auto\"}");
   Serial.println(">>> Switched to AUTO mode");
-}
-
-// تفعيل الوضع اليدوي
-void handleManualMode() {
-  server.sendHeader("Access-Control-Allow-Origin", "*");
-  
-  manualMode = true;
-  manualModeStartTime = millis();
-  
-  server.send(200, "application/json", "{\"success\":true,\"mode\":\"manual\"}");
-  Serial.println(">>> Switched to MANUAL mode");
 }

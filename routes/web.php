@@ -95,6 +95,7 @@ Route::prefix('api/sensor')->group(function () {
     Route::get('/data', [App\Http\Controllers\SensorController::class, 'getData']);
     Route::post('/pump/on', [App\Http\Controllers\SensorController::class, 'pumpOn']);
     Route::post('/pump/off', [App\Http\Controllers\SensorController::class, 'pumpOff']);
+    Route::post('/mode/auto', [App\Http\Controllers\SensorController::class, 'autoMode']);
 });
 
 // Other Routes

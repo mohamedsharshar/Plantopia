@@ -60,4 +60,18 @@ class SensorController extends Controller
             ], 500);
         }
     }
+
+    // تفعيل الوضع التلقائي
+    public function autoMode()
+    {
+        try {
+            $response = Http::timeout(5)->get("http://{$this->espIP}/mode/auto");
+            return response()->json($response->json());
+        } catch (\Exception $e) {
+            return response()->json([
+                'error' => true,
+                'message' => 'فشل تفعيل الوضع التلقائي'
+            ], 500);
+        }
+    }
 }
